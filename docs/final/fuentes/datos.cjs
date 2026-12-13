@@ -73,7 +73,7 @@ const TECNOLOGIAS = [
 
 /** Commits por autor en main (git shortlog -sne --no-merges), fecha de corte. */
 const COMMITS = [
-  ['Claude (asistente de IA, declarado en el Anexo B)', 20],
+  ['Claude (asistente de IA, declarado en el Anexo B)', 36],
   ['Leo Concha (dos identidades de Git distintas)', 2],
   ['Giordan Macas', 0],
   ['Matthew De la Cruz', 0],
@@ -88,8 +88,9 @@ const PULL_REQUESTS = [
   ['#9', 'Interfaz web: validación en tiempo real, diagramas y recorrido', 'Fusionado'],
   ['#10', 'Modelo matemático: guía, proposiciones (estructura), correspondencia', 'Fusionado'],
   ['#11', 'Documentación: README, manuales, arquitectura, anexos', 'Fusionado'],
-  ['#12', 'Revisión del software: PNG, medición de tiempos, guía del núcleo', 'Abierto (revisión)'],
-  ['#13', 'Entregables: informe, artículo, presentación, referencias, estado', 'Abierto (revisión)'],
+  ['#12', 'Revisión del software: PNG, medición de tiempos, guía del núcleo', 'Fusionado'],
+  ['#13', 'Entregables: informe, artículo, presentación, referencias, estado', 'Fusionado'],
+  ['#16', 'Cierre: PDF de los entregables y estado final', '[Verificar estado]'],
 ];
 
 /** Requisitos funcionales y su estado real. */
@@ -156,6 +157,7 @@ const USO_IA = [
   ['Claude Code', 'Fusión de #8–#11 por encargo del líder', 'Integración', '—', 'CI y compilación verificados tras cada fusión'],
   ['Claude Code', 'Exportación PNG, medición de tiempos y guía de tareas del núcleo', 'Software y guía', '#12', 'Pendiente (Anthony Vinueza, Matthew De la Cruz)'],
   ['Claude Code', 'Estructura del informe, artículo, presentación, referencias y estado de la entrega', 'Plantillas con datos reales', '#13', 'Pendiente (Diego Shagnay, Leo Concha)'],
+  ['Claude Code', 'Fusión de #12 y #13 por encargo del líder; PDF de las plantillas', 'Integración y exportación', '#16', 'CI y compilación verificadas tras cada fusión. Revisión humana: pendiente'],
   ['ChatGPT (OpenAI)', '[Completar por el grupo: sección o archivo]', '[Completar]', '—', '[Completar]'],
 ];
 
