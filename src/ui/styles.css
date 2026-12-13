@@ -112,3 +112,9 @@ code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-siz
 .clase-desc { display: block; font-weight: 400; font-size: 0.75rem; color: var(--suave); }
 
 .app-footer { font-size: 0.8rem; color: var(--suave); text-align: center; padding: 4px 0 12px; }
+
+.diagrama-nota {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: #5b6470;
+}

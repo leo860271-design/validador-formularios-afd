@@ -64,6 +64,6 @@ export function faltantes(): string[] {
   if (!catalogo.M3_CORREO) lista.push('src/automata → M3_CORREO');
   if (!catalogo.M4_CONTRASENA) lista.push('src/automata → M4_CONTRASENA');
   if (!nucleo.contrasenasCoinciden) lista.push('src/complementary/passwordMatch.ts → contrasenasCoinciden');
-  if (!nucleo.verificarDigitoCedula) lista.push('src/complementary/cedulaCheckDigit.ts → verificarDigitoCedula');
+  if (!nucleo.verificarDigitoCedula) lista.push('src/complementary/cedulaCheckDigit.ts → verificarDigitoCedula (U5: excluida hasta la aprobación docente)');
   return lista;
 }
