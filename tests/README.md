@@ -31,6 +31,11 @@ El umbral del 70 % se aplica a `src/core`, `src/automata` y `src/complementary`.
 no tengan código ejecutable el reporte muestra `0/0 = 100 %`, valor **sin significado**. No reducir el
 umbral ni excluir archivos del núcleo para aprobar.
 
+## Medición de tiempos
+
+`npm run medir` ejecuta `scripts/medicion.medir.ts` con su propia configuración (no cuenta en `npm test`
+ni en la cobertura). Mientras no exista el núcleo solo mide la línea base.
+
 ## Pendientes del QA
 
 1. Completar los `it.todo` de M₂, M₃ y M₄ cuando el Matemático apruebe cada modelo.
