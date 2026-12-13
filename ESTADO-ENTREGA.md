@@ -1,6 +1,6 @@
 # Estado de la entrega — Grupo 10
 
-**Fecha de corte:** 13 de diciembre de 2026 · **Rama `main`:** `13b2a56` (incluye los PR #7–#11)
+**Fecha de corte:** 13 de diciembre de 2026 · **Rama `main`:** `0d900d5` (incluye los PR #7–#13) más el PR #16 de cierre, que solo agrega documentos y no cambia `src/`
 · **Preparado por:** Claude Code (asistente de IA) por encargo de Leo Concha; declarado en el Anexo B.
 
 > Este archivo distingue tres cosas: **lo que funciona** (verificado con pruebas o ejecución),
@@ -45,7 +45,7 @@ Funcionan y están verificados (pruebas automatizadas, compilación o ejecución
 
 ## 3. Resultados reales de compilación y pruebas
 
-Ejecutados en la rama `feature/entrega-final` (mismo código de `src/` que `feature/mejoras-software`), Node v22.23.5:
+Ejecutados sobre `main` en `0d900d5`, después de fusionar #12 y #13, con Node v22.23.5:
 
 | Comando | Resultado |
 |---|---|
@@ -53,8 +53,8 @@ Ejecutados en la rama `feature/entrega-final` (mismo código de `src/` que `feat
 | `npm run typecheck` (`tsc --noEmit`) | Correcto, sin errores |
 | `npm run build` | Correcto. Aviso de Vite: el paquete JS pesa 678,47 kB (213,51 kB gzip), por Cytoscape.js |
 | `npm test` | **Archivos:** 3 aprobados, 12 omitidos (15). **Pruebas:** 21 aprobadas, 0 fallidas, 53 omitidas, 14 `todo` (88) |
-| `npm run medir` | Funciona; solo mide la línea base. Las columnas del AFD dicen «pendiente» |
-| GitHub Actions | Verde en `main` tras cada fusión (#8–#11) y en el PR #12. PR #13: ver la pestaña *Checks* |
+| `npm run medir` | Funciona, pero solo mide la línea base (recorrer la cadena sin AFD; mediana de 30 repeticiones): n = 10 → 0,0005 ms; 100 → 0,0028 ms; 1000 → 0,0246 ms; 10 000 → 0,0437 ms; 100 000 → 0,4365 ms. Las columnas del AFD dicen «pendiente». Son tiempos del contenedor de la nube, no del equipo del grupo |
+| GitHub Actions | Verde en `main` después de cada fusión (#8–#13) y en los PR #12, #13 y #16 antes de fusionarlos |
 
 Las 53 pruebas omitidas no son fallos ocultos: se saltan con el motivo `[PENDIENTE: falta …]` porque
 el núcleo no exporta todavía las funciones del contrato. Se activan solas cuando el equipo lo implemente.
@@ -80,15 +80,16 @@ hoy se cumple de forma vacía. La cobertura real se conocerá cuando exista el n
 | [#9](https://github.com/leo860271-design/validador-formularios-afd/pull/9) | Interfaz, diagramas y recorrido | Fusionado (`d97619c`) |
 | [#10](https://github.com/leo860271-design/validador-formularios-afd/pull/10) | Guía de formalización y estructura de proposiciones | Fusionado (`254b598`) |
 | [#11](https://github.com/leo860271-design/validador-formularios-afd/pull/11) | README, manuales, arquitectura, plantillas y anexos | Fusionado (`13b2a56`) |
-| [#12](https://github.com/leo860271-design/validador-formularios-afd/pull/12) | Exportar PNG, medición de tiempos, guía de tareas del núcleo | **Abierto, para su revisión** |
-| [#13](https://github.com/leo860271-design/validador-formularios-afd/pull/13) | Entregables finales (este archivo, informe, artículo, presentación, referencias) | **Abierto, para su revisión.** Depende de #12: fusionar #12 primero |
+| [#12](https://github.com/leo860271-design/validador-formularios-afd/pull/12) | Exportar PNG, medición de tiempos, guía de tareas del núcleo | Fusionado (`7859681`) |
+| [#13](https://github.com/leo860271-design/validador-formularios-afd/pull/13) | Entregables finales (este archivo, informe, artículo, presentación, referencias) | Fusionado (`0d900d5`) |
+| [#16](https://github.com/leo860271-design/validador-formularios-afd/pull/16) | Cierre: PDF de las plantillas, datos actualizados y este estado final | Se fusiona después de comprobar la CI |
 
-Las fusiones #8–#11 se hicieron con «Create a merge commit», comprobando antes de cada una que no hubiera
+Las fusiones #8–#13 se hicieron con «Create a merge commit», comprobando antes de cada una que no hubiera
 conflictos y que la CI estuviera en verde, y después que `main` instalara, compilara y pasara las pruebas.
 **Nota de autoría:** se hicieron por la API de GitHub con la cuenta de Leo Concha, por lo que GitHub
-registra esos cuatro merge commits a nombre de `leo860271-design`, aunque los ejecutó el asistente (Anexo B, fila 10).
+registra esos merge commits a nombre de `leo860271-design`, aunque los ejecutó el asistente con la autorización del líder (Anexo B, filas 10 y 14).
 
-**Historial en `main` (28 commits, `git shortlog -sn`):** 21 de «Claude» (asistente de IA: 20 de contenido y 1 merge de actualización de rama), 2 de contenido de Leo Concha (con dos identidades de Git distintas: unificarlas) y 5 merge commits a nombre de `leo860271-design` (#7 fusionado por Leo; #8–#11 por el asistente con su cuenta). **Ningún otro integrante tiene commits todavía** (observación 3 del acta).
+**Historial en `main` tras #13 (46 commits, `git shortlog -sn`):** 37 de «Claude» (asistente de IA: 36 de contenido y 1 merge de actualización de rama), 2 de contenido de Leo Concha (con dos identidades de Git distintas: unificarlas) y 7 merge commits a nombre de `leo860271-design` (#7 fusionado por Leo; #8–#13 por el asistente con su cuenta). **Ningún otro integrante tiene commits todavía** (observación 3 del acta).
 
 **Issues:** se comentó el avance en los issues #1–#6 (sin cerrarlos) y se abrieron #14 (Proposición 3 / U5) y #15 (decisiones de modelado de M₂–M₄).
 
@@ -98,18 +99,19 @@ registra esos cuatro merge commits a nombre de `leo860271-design`, aunque los ej
 |---|---|
 | [`README.md`](README.md) | Terminado (bilingüe) |
 | [`docs/manual-instalacion.md`](docs/manual-instalacion.md), [`docs/manual-usuario.md`](docs/manual-usuario.md), [`docs/arquitectura.md`](docs/arquitectura.md) | Terminados (describen el estado actual) |
-| [`docs/guias/contratos-nucleo.md`](docs/guias/contratos-nucleo.md), [`docs/guias/tareas-nucleo.md`](docs/guias/tareas-nucleo.md) | Guías para el equipo (tareas-nucleo llega con el PR #12) |
+| [`docs/guias/contratos-nucleo.md`](docs/guias/contratos-nucleo.md), [`docs/guias/tareas-nucleo.md`](docs/guias/tareas-nucleo.md) | Guías para el equipo |
 | [`docs/modelo/`](docs/modelo/) | Plantillas y estrategias; **sin demostraciones** |
 | [`docs/final/informe/Informe-Final-Grupo10.docx`](docs/final/informe/Informe-Final-Grupo10.docx) | **Plantilla** con datos reales (22 páginas de estructura) |
 | [`docs/final/articulo/Articulo-IEEE-Grupo10.docx`](docs/final/articulo/Articulo-IEEE-Grupo10.docx), [`articulo-ieee.tex`](docs/final/articulo/articulo-ieee.tex) | **Plantillas** (el `.tex` no se compiló) |
 | [`docs/final/presentacion/Defensa-Grupo10.pptx`](docs/final/presentacion/Defensa-Grupo10.pptx) | **Plantilla**, 17 diapositivas |
 | [`docs/final/referencias.md`](docs/final/referencias.md) | 17 referencias APA 7, **sin verificar en línea** |
 | [`docs/anexos/`](docs/anexos/) | A: vacío para la coevaluación · B: registro de IA actualizado, verificación pendiente · C: matriz de observaciones en curso |
+| [`docs/final/pdf/`](docs/final/pdf/) | **PDF de las plantillas** (informe, artículo, presentación), generados con LibreOffice para revisar el formato. No son la entrega: contienen los recuadros amarillos sin completar, y el índice del informe sale vacío hasta actualizarlo en Word |
 | [`docs/final/README.md`](docs/final/README.md) | Índice de entregables y cómo regenerarlos |
 
 ## 7. Actividades que requieren intervención humana
 
-1. **Revisar y fusionar** los PR #12 y luego #13 (o pedir cambios). El asistente no fusiona PR nuevos sin su revisión.
+1. **Revisar el contenido** ya fusionado (#8–#13, #16). Se puede revertir cualquier PR desde GitHub (*Revert*) si algo no se acepta.
 2. **Implementar el núcleo** (Matthew De la Cruz) y las cuatro quíntuplas (Giordan Macas): sin esto la aplicación no valida nada. Antes, cerrar las decisiones de modelado de M₂–M₄ ([issue #15](https://github.com/leo860271-design/validador-formularios-afd/issues/15)).
 3. **Consultar a la docente** la Proposición 3 / U5 y conseguir la fuente oficial del dígito verificador ([issue #14](https://github.com/leo860271-design/validador-formularios-afd/issues/14)).
 4. **Redactar las demostraciones** de las Proposiciones 1–3.
@@ -135,8 +137,8 @@ registra esos cuatro merge commits a nombre de `leo860271-design`, aunque los ej
 
 ## 9. Instrucciones exactas para revisar y preparar la entrega
 
-1. Revisar el PR #12 en GitHub (pestaña *Files changed* y *Checks*). Si está bien: *Merge pull request → Create a merge commit*.
-2. Revisar el PR #13 de la misma forma y fusionarlo después del #12.
+1. Todos los PR del asistente ya están fusionados. Leer este archivo y `docs/final/README.md`.
+2. Abrir los PDF de `docs/final/pdf/` para ver cómo quedan las plantillas; editar siempre los `.docx` y el `.pptx`, no los PDF.
 3. Actualizar la copia local:
    ```bash
    git checkout main

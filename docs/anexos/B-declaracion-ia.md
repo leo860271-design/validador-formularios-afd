@@ -21,7 +21,8 @@
 | 11 | Claude Code | `src/ui/validacion.ts`, `StateDiagram.tsx` (Centrar, Descargar PNG), `scripts/medicion.medir.ts`, `docs/guias/tareas-nucleo.md`, plantillas de issues | Mejoras de interfaz, medición de tiempos y guía de tareas del núcleo (pseudocódigo orientativo, sin implementar el núcleo) | #12 | Verificación de tipos, compilación y pruebas; exportación PNG probada con Playwright. Revisión humana: _pendiente_ |
 | 12 | Claude Code | `docs/final/informe`, `docs/final/articulo`, `docs/final/presentacion`, `docs/final/fuentes`, `docs/final/figuras`, `docs/final/referencias.md`, `ESTADO-ENTREGA.md` | Estructuras editables con datos reales del repositorio; **sin redactar** resumen, análisis, demostraciones ni conclusiones | #13 | Documentos renderizados y revisados visualmente (LibreOffice). Referencias **no** verificadas en línea. Revisión humana: _pendiente_ |
 | 13 | ChatGPT (OpenAI) | _[Completar por el grupo: sección o archivo]_ | _[Completar]_ | — | _[Completar]_ |
-| 14 | | | | | |
+| 14 | Claude Code | Fusión de los PR #12 y #13 en `main` por encargo del líder; `docs/final/pdf/` (PDF de las plantillas); actualización de `ESTADO-ENTREGA.md` | Integración y exportación | #16 | CI en verde antes de cada fusión; en `main`: `npm ci`, verificación de tipos, compilación, `npm test` y `npm run medir`. Revisión humana: _pendiente_ |
+| 15 | | | | | |
 
 **Lo que NO se generó con IA** (completar y mantener cierto): implementación de δ, δ*, producto y los cuatro autómatas; tablas de transición aprobadas; demostraciones de las proposiciones; redacción del informe y del artículo.
 

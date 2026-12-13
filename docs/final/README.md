@@ -13,6 +13,7 @@ Estado general y pasos para la entrega: [`ESTADO-ENTREGA.md`](../../ESTADO-ENTRE
 | [`articulo/Articulo-IEEE-Grupo10.docx`](articulo/Articulo-IEEE-Grupo10.docx) | Artículo IEEE editable en Word (dos columnas) | Plantilla | Leo Concha, Giordan Macas |
 | [`articulo/articulo-ieee.tex`](articulo/articulo-ieee.tex) | El mismo artículo en LaTeX (IEEEtran) para Overleaf | Plantilla **no compilada** (no había LaTeX en el entorno) | Ídem |
 | [`presentacion/Defensa-Grupo10.pptx`](presentacion/Defensa-Grupo10.pptx) | Presentación de defensa, 17 diapositivas, notas del orador con el reparto | Plantilla | Todo el grupo |
+| [`pdf/`](pdf/) | PDF de las tres plantillas, convertidos con LibreOffice para revisar el formato (el índice del informe sale vacío: se llena en Word) | Vista previa, **no** entregable | — |
 | [`referencias.md`](referencias.md) | 17 referencias APA 7 y su estado de verificación | Sin verificar en línea | Cada integrante verifica las que cite |
 | [`figuras/`](figuras/) | Arquitectura (PNG) y capturas de la interfaz (escritorio y móvil) | Capturas con el núcleo pendiente | Anthony Vinueza (recapturar al terminar el núcleo) |
 | [`plantilla-informe.md`](plantilla-informe.md), [`plantilla-articulo-ieee.md`](plantilla-articulo-ieee.md) | Guías de contenido por sección (PR #11) | Guía | — |
