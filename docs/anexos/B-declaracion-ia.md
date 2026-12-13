@@ -16,8 +16,12 @@
 | 6 | Claude (Anthropic) | `docs/guias/contratos-nucleo.md` | Guía de contratos, ejemplo pequeño y lista de revisión | #8 | _pendiente_ |
 | 7 | Claude (Anthropic) | `src/visualization/toCytoscape.ts`, `src/ui/**`, `src/App.tsx`, `tests/visualization`, `tests/ui` | Interfaz, diagramas, recorrido paso a paso, mensajes | #9 | _pendiente_ |
 | 8 | Claude (Anthropic) | `docs/modelo/guia-formalizacion.md`, plantillas `M1`–`M4`, `proposiciones.md` (estructura y estrategia), `correspondencia.md`, `pseudocodigo-complejidad.md` | Plantillas y estrategias; **las demostraciones no fueron generadas** | #10 | _pendiente_ |
-| 9 | Claude (Anthropic) | README, `docs/manual-*.md`, `docs/arquitectura.md`, `docs/final/plantilla-*.md`, `docs/seguimiento/plan-trabajo.md`, anexos | Documentación auxiliar y plantillas | (este PR) | _pendiente_ |
-| 10 | | | | | |
+| 9 | Claude (Anthropic) | README, `docs/manual-*.md`, `docs/arquitectura.md`, `docs/final/plantilla-*.md`, `docs/seguimiento/plan-trabajo.md`, anexos | Documentación auxiliar y plantillas | #11 | _pendiente_ |
+| 10 | Claude Code | Fusión de los PR #8, #9, #10 y #11 en `main` (merge commit), por encargo del líder | Integración | #8–#11 | Antes de cada fusión: sin conflictos y CI en verde; después: `npm ci`, verificación de tipos, compilación y `npm test` en `main`. Revisión humana: _pendiente_ |
+| 11 | Claude Code | `src/ui/validacion.ts`, `StateDiagram.tsx` (Centrar, Descargar PNG), `scripts/medicion.medir.ts`, `docs/guias/tareas-nucleo.md`, plantillas de issues | Mejoras de interfaz, medición de tiempos y guía de tareas del núcleo (pseudocódigo orientativo, sin implementar el núcleo) | #12 | Verificación de tipos, compilación y pruebas; exportación PNG probada con Playwright. Revisión humana: _pendiente_ |
+| 12 | Claude Code | `docs/final/informe`, `docs/final/articulo`, `docs/final/presentacion`, `docs/final/fuentes`, `docs/final/figuras`, `docs/final/referencias.md`, `ESTADO-ENTREGA.md` | Estructuras editables con datos reales del repositorio; **sin redactar** resumen, análisis, demostraciones ni conclusiones | #13 | Documentos renderizados y revisados visualmente (LibreOffice). Referencias **no** verificadas en línea. Revisión humana: _pendiente_ |
+| 13 | ChatGPT (OpenAI) | _[Completar por el grupo: sección o archivo]_ | _[Completar]_ | — | _[Completar]_ |
+| 14 | | | | | |
 
 **Lo que NO se generó con IA** (completar y mantener cierto): implementación de δ, δ*, producto y los cuatro autómatas; tablas de transición aprobadas; demostraciones de las proposiciones; redacción del informe y del artículo.
 
