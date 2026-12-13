@@ -47,6 +47,8 @@ const ESTILO: StylesheetJson = [
     },
   },
   { selector: 'edge.lazo', style: { 'loop-direction': '-45deg', 'loop-sweep': '-40deg' } },
+  // El sumidero recibe aristas desde arriba: su lazo se dibuja hacia abajo para no tapar etiquetas.
+  { selector: 'edge.lazo-error', style: { 'loop-direction': '180deg', 'loop-sweep': '-40deg', 'text-margin-y': 12 } },
   { selector: 'edge.hacia-error', style: { 'line-style': 'dashed' } },
   { selector: 'edge.recorrida', style: { 'line-color': '#1f3a5f', 'target-arrow-color': '#1f3a5f', width: 2.5 } },
   { selector: 'edge.actual', style: { 'line-color': '#7a1f1f', 'target-arrow-color': '#7a1f1f', width: 3.5 } },
@@ -54,6 +56,16 @@ const ESTILO: StylesheetJson = [
 ];
 
 type Props = { automata?: AFD; recorrido?: Recorrido; paso?: number; vacio: string };
+
+/** Exporta el diagrama actual (con el resaltado del paso visible) como imagen para el informe. */
+function descargarPng(cy: Core | null, nombre: string) {
+  if (!cy) return;
+  const url = cy.png({ full: true, scale: 3, bg: '#ffffff' });
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = `diagrama-${nombre.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase()}.png`;
+  enlace.click();
+}
 
 export default function StateDiagram({ automata, recorrido, paso, vacio }: Props) {
   const contenedor = useRef<HTMLDivElement>(null);
@@ -110,6 +122,12 @@ export default function StateDiagram({ automata, recorrido, paso, vacio }: Props
       <div className="diagram" ref={contenedor} role="img" aria-label={automata ? `Diagrama de estados de ${automata.nombre}` : vacio}>
         {!automata && <span className="diagram-empty">{vacio}</span>}
       </div>
+      {automata && (
+        <div className="diagrama-acciones">
+          <button type="button" onClick={() => cyRef.current?.fit(undefined, 16)}>Centrar</button>
+          <button type="button" onClick={() => descargarPng(cyRef.current, automata.nombre)}>Descargar PNG</button>
+        </div>
+      )}
       {automata && (
         <ul className="leyenda" aria-label="Leyenda del diagrama">
           <li><span className="muestra muestra--inicial" />Inicial</li>

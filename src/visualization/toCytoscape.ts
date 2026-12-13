@@ -81,7 +81,7 @@ export function aElementosCytoscape(m: AFD, recorrido?: Recorrido, paso?: number
     if (recorridas.has(id)) clases.push('recorrida');
     if (id === aristaActual) clases.push('actual');
     if (a.hacia === m.error && a.desde !== m.error) clases.push('hacia-error');
-    if (a.desde === a.hacia) clases.push('lazo');
+    if (a.desde === a.hacia) clases.push(a.desde === m.error ? 'lazo lazo-error' : 'lazo');
     elementos.push({
       group: 'edges',
       data: { id, source: a.desde, target: a.hacia, label: a.clases.join(', ') },
