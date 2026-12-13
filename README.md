@@ -46,6 +46,8 @@ npm run build      # verificación de tipos + compilación
 npm test
 ```
 
+Medición de tiempos para el informe: `npm run medir`.
+
 Ejecuta toda la suite de `tests/` con Vitest y mide la cobertura del núcleo (`src/core`, `src/automata`, `src/complementary`), con un umbral mínimo del **70 %**. El reporte HTML queda en `coverage/index.html`.
 
 > Mientras el núcleo no tenga código, la cobertura aparece como 100 % (0 de 0 líneas). Ese valor no tiene significado: el umbral empieza a medir de verdad cuando existan implementaciones. Las pruebas omitidas (`[PENDIENTE]`) no cuentan como aprobadas; ver [`tests/README.md`](tests/README.md).
@@ -71,6 +73,7 @@ docs/                modelo formal, anexos, evidencias e informe final
 | [Manual de usuario](docs/manual-usuario.md) | Uso de la interfaz y convenciones del diagrama |
 | [Arquitectura](docs/arquitectura.md) | Módulos, flujo de validación, decisiones de diseño |
 | [Guía de contratos del núcleo](docs/guias/contratos-nucleo.md) | Firmas que debe exportar el núcleo, ejemplo y lista de revisión |
+| [Tareas del núcleo](docs/guias/tareas-nucleo.md) | Orden de trabajo, pseudocódigo orientativo y criterios de aceptación |
 | [Modelo formal](docs/modelo/) | M₁–M₄, proposiciones, correspondencia, pseudocódigo |
 | [Pruebas](tests/README.md) | Cómo leer el reporte y qué está pendiente |
 | [Plan de trabajo](docs/seguimiento/plan-trabajo.md) | Tareas y commits por integrante |

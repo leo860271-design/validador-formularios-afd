@@ -5,6 +5,8 @@
 > implementación del núcleo**: solo los contratos que deben cumplir los módulos para que la interfaz y
 > las pruebas funcionen sin cambios.
 
+Orden de trabajo, pseudocódigo orientativo y criterios de aceptación: [`tareas-nucleo.md`](tareas-nucleo.md).
+
 ## 1. Mapa del núcleo
 
 | Archivo | Exporta (nombre exacto) | Elemento formal |

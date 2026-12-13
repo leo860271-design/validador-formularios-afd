@@ -46,6 +46,7 @@ Abrir la dirección que muestra la consola (por defecto http://localhost:5173). 
 | `npm run test:watch` | Pruebas en modo observación mientras se programa |
 | `npm run build` | Verificación de tipos + compilación de producción en `dist/` |
 | `npm run preview` | Sirve la compilación de `dist/` para revisarla |
+| `npm run medir` | Mide el tiempo de validación para n = 10 … 100 000 (sección de resultados del informe) |
 
 El reporte de cobertura se abre en `coverage/index.html`. En GitHub Actions se publica como artefacto `cobertura` de cada ejecución.
 

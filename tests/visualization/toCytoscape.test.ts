@@ -48,6 +48,7 @@ describe('Conversión AFD → Cytoscape', () => {
     const els = aElementosCytoscape(TERMINA_EN_B);
     expect(aristas(els)).toHaveLength(7 + 1); // + flecha inicial
     expect(els.find((e) => e.data.id === 'err→err')?.data.label).toBe('a, b, otro');
+    expect(clasesDe(els, 'err→err')).toEqual(expect.arrayContaining(['lazo', 'lazo-error']));
   });
 
   it('la traza marca los nodos y aristas recorridos', () => {

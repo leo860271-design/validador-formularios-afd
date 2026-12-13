@@ -69,6 +69,9 @@ code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-siz
 @media (max-width: 900px) { .diagram { height: 440px; } }
 .diagram-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--suave); pointer-events: none; }
 
+.diagrama-acciones { display: flex; gap: 6px; margin-top: 8px; }
+.diagrama-acciones button { font: inherit; font-size: 0.8rem; padding: 3px 10px; border: 1px solid var(--borde); border-radius: 4px; background: #fff; cursor: pointer; }
+.diagrama-acciones button:hover { border-color: var(--secundario); }
 .leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; margin: 8px 0 0; font-size: 0.8rem; color: var(--suave); }
 .leyenda li { display: flex; align-items: center; gap: 6px; }
 .muestra { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #4b5563; background: #fff; }

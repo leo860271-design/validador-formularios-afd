@@ -15,7 +15,7 @@ export default defineConfig({
       // Núcleo algorítmico-matemático: lo único que cuenta para el 70 %.
       // La interfaz (src/ui) queda fuera a propósito; se declara en el informe.
       include: ['src/core/**/*.ts', 'src/automata/**/*.ts', 'src/complementary/**/*.ts'],
-      reporter: ['text', 'html'],
+      reporter: ['text', 'html', 'json-summary'],
       thresholds: {
         lines: 70,
         functions: 70,

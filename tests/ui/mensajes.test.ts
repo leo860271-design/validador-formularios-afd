@@ -1,7 +1,7 @@
 // Pruebas de los mensajes de la interfaz con recorridos escritos a mano (se ejecutan siempre).
 import { describe, expect, it } from 'vitest';
 import { describirResultado, mensajeFalla, mostrarSimbolo } from '../../src/ui/mensajes';
-import { validar } from '../../src/ui/hooks/useDfaValidation';
+import { validar } from '../../src/ui/validacion';
 import type { Recorrido } from '../../src/core/types';
 import { nucleo } from '../../src/integracion/nucleo';
 import { TERMINA_EN_B } from '../fixtures/juguete';

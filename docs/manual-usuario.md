@@ -28,6 +28,8 @@ En pantallas pequeñas las zonas se muestran una debajo de otra.
    - También se puede hacer clic en una fila de la tabla del recorrido.
    - El diagrama resalta en granate el estado actual y la última transición, y en azul el camino recorrido.
 4. En el diagrama se puede ampliar con la rueda del mouse o con dos dedos, y mover los estados arrastrándolos.
+   - **Centrar** vuelve a encuadrar todo el autómata.
+   - **Descargar PNG** guarda el diagrama, con el resaltado del paso visible, como imagen en alta resolución (útil para las figuras del informe).
 
 ## 4. Convenciones del diagrama
 

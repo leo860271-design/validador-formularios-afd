@@ -51,7 +51,7 @@ Abrir el PR en GitHub con la plantilla, enlazar el issue (`Relacionado con #N` o
 
 | Integrante | Issue | Tareas que producen commits propios |
 |---|---|---|
-| Leo Concha | #1 | 1) Completar Anexo C con el acta real. 2) Corregir carátula/identificación del grupo. 3) Actualizar el tablero y registrar el seguimiento semanal en este archivo. 4) Script de mediciones `scripts/benchmark.ts` cuando exista el núcleo. 5) Revisión final del informe. |
+| Leo Concha | #1 | 1) Completar Anexo C con el acta real. 2) Corregir carátula/identificación del grupo. 3) Actualizar el tablero y registrar el seguimiento semanal en este archivo. 4) Ejecutar `npm run medir` cuando exista el núcleo y llevar la tabla al informe (§6). 5) Revisión final del informe. |
 | Giordan Macas | #2 | 1) M₁ transcrito y aprobado. 2) M₂ formalizado. 3) M₃ formalizado. 4) M₄ y sus componentes. 5) Demostración P1. 6) Demostración P2. 7) Enunciado y demostración P3. |
 | Matthew De la Cruz | #3 | 1) `alphabet.ts`. 2) `dfa.ts` (`delta`, `deltaEstrella`). 3) `ejecutar` con traza. 4) `product.ts`. 5) M₁ y M₂ en `src/automata`. 6) M₃ y M₄. 7) `passwordMatch.ts`. 8) Pseudocódigo y complejidad. |
 | Anthony Vinueza | #4 | 1) Revisar y ajustar la interfaz del PR #9 (textos, estilos, accesibilidad). 2) Integrar los AFD reales y revisar cada diagrama. 3) Exportar diagramas como imagen para el informe (`cy.png()`). 4) Capturas de la interfaz en `docs/evidencias/`. |
