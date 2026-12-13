@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verificación de tipos
+        run: npm run typecheck
+      - name: Pruebas y cobertura (umbral 70 % del núcleo)
+        run: npm test
+      - name: Compilación
+        run: npm run build
