@@ -1,14 +1,28 @@
 /**
- * Responsable: Matthew De la Cruz (datos aprobados por Giordan Macas)
- * Elemento formal: M₁ — campo numérico, L(M₁) = D⁺
- *
- * PENDIENTE — implementación a cargo del equipo (ver política de IA, cap. 11 del instructivo).
- *
- * Transcribir la Tabla 1 del anteproyecto (docs/modelo/M1-numerico.md).
- *
- * CONTRATO: export const M1_NUMERICO: AFD<'q0' | 'q1' | 'qe', 'digito' | 'otro'>
- * (nombres de estados según el ejemplo del anteproyecto; tests/ejemplo-anteproyecto.test.ts
- *  los usa). Ejemplo de forma en docs/guias/contratos-nucleo.md §5.
+ * M₁ — campo numérico, L(M₁) = D⁺ (anteproyecto, sección 4.1, Tabla 1).
+ * Tabla δ, F y clasificador: Leo Concha. Estructura: Claude Code (Anexo B).
  */
+import type { AFD } from '../core/types';
+import { esDigito } from '../core/alphabet';
 
-export {};
+/** Marca de celda por completar. Buscar todas con: grep -rn LEO src */
+const LEO = undefined as never;
+
+type E = 'q0' | 'q1' | 'qe';
+type C = 'digito' | 'otro';
+
+export const M1_NUMERICO: AFD<E, C> = {
+  nombre: 'M₁ — campo numérico',
+  estados: ['q0', 'q1', 'qe'],
+  clases: ['digito', 'otro'],
+  clasificar: (s) => (esDigito(s) ? LEO : LEO), // LEO: 'digito' u 'otro'
+  delta: {
+    q0: { digito: LEO, otro: LEO }, // LEO: Tabla 1
+    q1: { digito: LEO, otro: LEO },
+    qe: { digito: LEO, otro: LEO },
+  },
+  inicial: 'q0',
+  aceptacion: [LEO], // LEO: F
+  error: 'qe',
+  descripcionClases: { digito: '0–9', otro: 'cualquier otro carácter' },
+};
