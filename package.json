@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "medir": "vitest run --config scripts/vitest.medicion.config.ts"
   },
   "dependencies": {
     "cytoscape": "^3.35.1",
