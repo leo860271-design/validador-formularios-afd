@@ -90,6 +90,8 @@ registra esos cuatro merge commits a nombre de `leo860271-design`, aunque los ej
 
 **Historial en `main` (28 commits, `git shortlog -sn`):** 21 de «Claude» (asistente de IA: 20 de contenido y 1 merge de actualización de rama), 2 de contenido de Leo Concha (con dos identidades de Git distintas: unificarlas) y 5 merge commits a nombre de `leo860271-design` (#7 fusionado por Leo; #8–#11 por el asistente con su cuenta). **Ningún otro integrante tiene commits todavía** (observación 3 del acta).
 
+**Issues:** se comentó el avance en los issues #1–#6 (sin cerrarlos) y se abrieron #14 (Proposición 3 / U5) y #15 (decisiones de modelado de M₂–M₄).
+
 ## 6. Documentos disponibles
 
 | Documento | Tipo |
@@ -108,8 +110,8 @@ registra esos cuatro merge commits a nombre de `leo860271-design`, aunque los ej
 ## 7. Actividades que requieren intervención humana
 
 1. **Revisar y fusionar** los PR #12 y luego #13 (o pedir cambios). El asistente no fusiona PR nuevos sin su revisión.
-2. **Implementar el núcleo** (Matthew De la Cruz) y las cuatro quíntuplas (Giordan Macas): sin esto la aplicación no valida nada.
-3. **Consultar a la docente** la Proposición 3 / U5 y conseguir la fuente oficial del dígito verificador.
+2. **Implementar el núcleo** (Matthew De la Cruz) y las cuatro quíntuplas (Giordan Macas): sin esto la aplicación no valida nada. Antes, cerrar las decisiones de modelado de M₂–M₄ ([issue #15](https://github.com/leo860271-design/validador-formularios-afd/issues/15)).
+3. **Consultar a la docente** la Proposición 3 / U5 y conseguir la fuente oficial del dígito verificador ([issue #14](https://github.com/leo860271-design/validador-formularios-afd/issues/14)).
 4. **Redactar las demostraciones** de las Proposiciones 1–3.
 5. **Escribir las 14 pruebas `todo`** y alcanzar la cobertura real ≥ 70 %.
 6. **Hacer commits propios** cada integrante, desde su cuenta (observación 3).
