@@ -18,7 +18,7 @@ M = (Q, Σ, δ, q₀, F)
 - q₀ =
 - F =
 
-## 3. Tabla de transición
+## 3. Tabla de transición (δ total: una celda por estado y clase)
 
 | Estado | | | |
 |---|---|---|---|
@@ -26,11 +26,21 @@ M = (Q, Σ, δ, q₀, F)
 
 ## 4. Trazas de ejemplo (calculadas a mano)
 
+Formato: w = a₁…aₙ, sucesión r₀ = q₀, r₁ = δ(r₀, a₁), …, rₙ; conclusión rₙ ∈ F o ∉ F.
+Copiar luego cada traza como caso en `tests/automata/` (comparando `estados`).
+
 - Cadena aceptada:
 - Cadena rechazada:
 - Caso límite:
 
-## 5. Aprobación
+## 5. Decisiones de modelado
+
+- Dominio exacto y caracteres admitidos en la parte local (guía, tabla 2)
+- Limitaciones de la gramática simplificada que se declararán en el informe
+
+Guía y errores frecuentes: [`guia-formalizacion.md`](guia-formalizacion.md).
+
+## 6. Aprobación
 
 - Revisado por (Algoritmos):
 - Fecha:
