@@ -1,5 +1,14 @@
 // Responsable: Anthony Vinueza
-// PENDIENTE: mostrar "Aceptada / Rechazada" y la posición del carácter que invalidó la cadena.
-export default function ResultMessage() {
-  return <p className="result result--pending">Sin validar</p>;
+// Muestra el mensaje de aceptación o rechazo. aria-live para lectores de pantalla.
+import type { Mensaje } from '../mensajes';
+
+type Props = { mensaje?: Mensaje; id?: string };
+
+export default function ResultMessage({ mensaje, id }: Props) {
+  if (!mensaje) return <p className="result result--vacia" id={id}>Sin validar</p>;
+  return (
+    <p className={`result result--${mensaje.tipo}`} id={id} aria-live="polite">
+      <strong>{mensaje.titulo}.</strong> {mensaje.detalle}
+    </p>
+  );
 }
