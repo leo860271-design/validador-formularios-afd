@@ -1,6 +1,6 @@
 # Estado de la entrega — Grupo 10
 
-**Fecha de corte:** 13 de diciembre de 2026 · **Rama `main`:** `0d900d5` (incluye los PR #7–#13) más el PR #16 de cierre, que solo agrega documentos y no cambia `src/`
+**Fecha de corte:** 13 de diciembre de 2026 · **Rama `main`:** `77a4194` (incluye los PR #7–#18)
 · **Preparado por:** Claude Code (asistente de IA) por encargo de Leo Concha; declarado en el Anexo B.
 
 > Este archivo distingue tres cosas: **lo que funciona** (verificado con pruebas o ejecución),
@@ -20,7 +20,8 @@ Funcionan y están verificados (pruebas automatizadas, compilación o ejecución
 | Recorrido carácter por carácter (paso a paso, sincronizado con diagrama y tabla) | `StepControls`, `TraceTable` |
 | Tabla de transiciones y quíntupla generadas a partir del AFD | `TransitionTable`, `Quintuple` |
 | Mensajes de aceptación y rechazo | `src/ui/mensajes.ts`; 7 pruebas en verde |
-| Validación en tiempo real (en cada pulsación) | `src/ui/validacion.ts` — **depende del motor del núcleo, que falta** |
+| **Motor del AFD**: δ, δ*, aceptación y recorrido | `src/core/dfa.ts`, implementado por **Leo Concha** con asistencia de ChatGPT (Anexo B, fila 15). 10/10 pruebas del motor (PR #18) |
+| Validación en tiempo real (en cada pulsación), conectada al motor real | `src/ui/validacion.ts` y `tests/ui/integracion.test.ts` (5 pruebas). **Los campos siguen como «pendiente» hasta que existan M₁–M₄** |
 | Exportar el diagrama a PNG y centrarlo | `StateDiagram.tsx` (PR #12, probado con Playwright) |
 | Contratos del núcleo y pruebas de contrato listas para activarse | `src/core/types.ts`, `src/integracion/nucleo.ts`, `tests/` (PR #8) |
 | CI en GitHub Actions: tipos, prohibición de expresiones regulares en el núcleo, pruebas, cobertura | `.github/workflows/ci.yml` |
@@ -33,7 +34,7 @@ Funcionan y están verificados (pruebas automatizadas, compilación o ejecución
 
 | Requisito | Qué falta | Responsable (según el plan) | Guía |
 |---|---|---|---|
-| **Núcleo AFD**: δ, δ*, aceptación, recorrido, clasificación de símbolos | Implementarlo (sin expresiones regulares ni librerías de autómatas) | Matthew De la Cruz | `docs/guias/tareas-nucleo.md`, `docs/guias/contratos-nucleo.md` |
+| **Clasificador** (`src/core/alphabet.ts` → `esDigito` y los que usen M₂–M₄) | Implementarlo sin expresiones regulares | Equipo (hoy: Leo Concha) | `docs/guias/guia-cierre.md` §4 |
 | Autómata producto | Implementar `producto` | Matthew De la Cruz | Ídem |
 | M₁ numérico, M₂ cédula, M₃ correo, M₄ contraseña | Quíntuplas, tablas δ aprobadas y su código en `src/automata/` | Giordan Macas (modelo), Matthew De la Cruz (código) | `docs/modelo/guia-formalizacion.md`, `M1`–`M4` |
 | Confirmación de contraseña | Implementar `contrasenasCoinciden` | Matthew De la Cruz | `tests/complementary/passwordMatch.test.ts` |
@@ -47,31 +48,33 @@ Funcionan y están verificados (pruebas automatizadas, compilación o ejecución
 
 ## 3. Resultados reales de compilación y pruebas
 
-Ejecutados sobre `main` en `0d900d5`, después de fusionar #12 y #13, con Node v22.23.5:
+Ejecutados sobre `main` en `77a4194`, después de fusionar el PR #18 con el motor, con Node v22.23.5:
 
 | Comando | Resultado |
 |---|---|
 | `npm ci` | Correcto |
 | `npm run typecheck` (`tsc --noEmit`) | Correcto, sin errores |
 | `npm run build` | Correcto. Aviso de Vite: el paquete JS pesa 678,47 kB (213,51 kB gzip), por Cytoscape.js |
-| `npm test` | **Archivos:** 3 aprobados, 12 omitidos (15). **Pruebas:** 21 aprobadas, 0 fallidas, 53 omitidas, 14 `todo` (88) |
+| `npm test` | **Archivos:** 5 aprobados, 11 omitidos (16). **Pruebas:** 35 aprobadas, 0 fallidas, 44 omitidas, 14 `todo` (93) |
+| Prueba en el navegador (Playwright, compilación de producción) | La app carga sin errores en la consola; los cuatro campos muestran el aviso de su autómata faltante |
 | `npm run medir` | Funciona, pero solo mide la línea base (recorrer la cadena sin AFD; mediana de 30 repeticiones): n = 10 → 0,0005 ms; 100 → 0,0028 ms; 1000 → 0,0246 ms; 10 000 → 0,0437 ms; 100 000 → 0,4365 ms. Las columnas del AFD dicen «pendiente». Son tiempos del contenedor de la nube, no del equipo del grupo |
-| GitHub Actions | Verde en `main` después de cada fusión (#8–#13) y en los PR #12, #13 y #16 antes de fusionarlos |
+| GitHub Actions | Verde en `main` después de cada fusión (#8–#18) y en cada PR antes de fusionarlo |
 
-Las 53 pruebas omitidas no son fallos ocultos: se saltan con el motivo `[PENDIENTE: falta …]` porque
-el núcleo no exporta todavía las funciones del contrato. Se activan solas cuando el equipo lo implemente.
-Las 21 aprobadas prueban la infraestructura, la visualización y los mensajes, **no** el núcleo.
+Las 44 pruebas omitidas no son fallos ocultos: se saltan con el motivo `[PENDIENTE: falta …]` hasta que
+existan M₁–M₄, el producto y `contrasenasCoinciden`. Una de ellas («sin motor informa que falta ejecutar»)
+se omite a propósito porque el motor ya existe. Las 35 aprobadas cubren el motor (10), la integración
+interfaz ↔ motor (5), la infraestructura, la visualización y los mensajes.
 
 ## 4. Cobertura
 
 ```
-Statements : 100% ( 0/0 )   Branches : 100% ( 0/0 )
-Functions  : 100% ( 0/0 )   Lines    : 100% ( 0/0 )
+Statements : 100% ( 20/20 )   Branches : 100% ( 6/6 )
+Functions  : 100% ( 4/4 )     Lines    : 100% ( 20/20 )
 ```
 
-**Este 100 % no significa nada:** se mide sobre `src/core`, `src/automata` y `src/complementary`, que
-todavía no tienen código ejecutable (0 de 0 líneas). El umbral de 70 % sigue configurado y **no se redujo**;
-hoy se cumple de forma vacía. La cobertura real se conocerá cuando exista el núcleo.
+Real, pero **parcial**: se mide sobre `src/core`, `src/automata` y `src/complementary`, y hoy solo
+`src/core/dfa.ts` tiene código. El porcentaje cambiará al agregar los autómatas, el producto y las
+validaciones complementarias. El umbral de 70 % sigue configurado y **no se redujo**.
 
 ## 5. Pull requests
 
@@ -84,14 +87,16 @@ hoy se cumple de forma vacía. La cobertura real se conocerá cuando exista el n
 | [#11](https://github.com/leo860271-design/validador-formularios-afd/pull/11) | README, manuales, arquitectura, plantillas y anexos | Fusionado (`13b2a56`) |
 | [#12](https://github.com/leo860271-design/validador-formularios-afd/pull/12) | Exportar PNG, medición de tiempos, guía de tareas del núcleo | Fusionado (`7859681`) |
 | [#13](https://github.com/leo860271-design/validador-formularios-afd/pull/13) | Entregables finales (este archivo, informe, artículo, presentación, referencias) | Fusionado (`0d900d5`) |
-| [#16](https://github.com/leo860271-design/validador-formularios-afd/pull/16) | Cierre: PDF de las plantillas, datos actualizados y este estado final | Se fusiona después de comprobar la CI |
+| [#16](https://github.com/leo860271-design/validador-formularios-afd/pull/16) | Cierre: PDF de las plantillas y estado | Fusionado (`ffe577b`) |
+| [#17](https://github.com/leo860271-design/validador-formularios-afd/pull/17) | Guía de cierre del núcleo | Fusionado (`cf5accd`) |
+| [#18](https://github.com/leo860271-design/validador-formularios-afd/pull/18) | **Motor del AFD (Leo Concha)** + prueba de integración (Claude Code) | Fusionado (`77a4194`) |
 
-Las fusiones #8–#13 se hicieron con «Create a merge commit», comprobando antes de cada una que no hubiera
+Las fusiones #8–#18 se hicieron con «Create a merge commit», comprobando antes de cada una que no hubiera
 conflictos y que la CI estuviera en verde, y después que `main` instalara, compilara y pasara las pruebas.
 **Nota de autoría:** se hicieron por la API de GitHub con la cuenta de Leo Concha, por lo que GitHub
 registra esos merge commits a nombre de `leo860271-design`, aunque los ejecutó el asistente con la autorización del líder (Anexo B, filas 10 y 14).
 
-**Historial en `main` tras #13 (46 commits, `git shortlog -sn`):** 37 de «Claude» (asistente de IA: 36 de contenido y 1 merge de actualización de rama), 2 de contenido de Leo Concha (con dos identidades de Git distintas: unificarlas) y 7 merge commits a nombre de `leo860271-design` (#7 fusionado por Leo; #8–#13 por el asistente con su cuenta). **Ningún otro integrante tiene commits todavía** (observación 3 del acta).
+**Commits de contenido en `main` (`git shortlog -sn --no-merges`):** 42 de «Claude» (asistente de IA) y 3 de Leo Concha (incluye `dfa.ts`). Leo usa dos identidades de Git: «leo860271-design» (1) y «Familia Concha Vasquez» (2, correo local del Mac, no enlazado a su cuenta de GitHub); conviene configurar `git config user.email` con el correo de su cuenta. **Ningún otro integrante tiene commits todavía** (observación 3 del acta).
 
 **Issues:** se comentó el avance en los issues #1–#6 (sin cerrarlos) y se abrieron #14 (Proposición 3 / U5) y #15 (decisiones de modelado de M₂–M₄).
 
@@ -114,7 +119,7 @@ registra esos merge commits a nombre de `leo860271-design`, aunque los ejecutó 
 ## 7. Actividades que requieren intervención humana
 
 1. **Revisar el contenido** ya fusionado (#8–#13, #16). Se puede revertir cualquier PR desde GitHub (*Revert*) si algo no se acepta.
-2. **Implementar el núcleo** (Matthew De la Cruz) y las cuatro quíntuplas (Giordan Macas): sin esto la aplicación no valida nada. Antes, cerrar las decisiones de modelado de M₂–M₄ ([issue #15](https://github.com/leo860271-design/validador-formularios-afd/issues/15)).
+2. **Implementar M₁–M₄, el clasificador, el producto y la confirmación** (el motor ya está): sin los autómatas la aplicación no valida ningún campo. **Siguiente tarea concreta (Leo):** `src/core/alphabet.ts` → `esDigito`, `src/automata/numeric.ts` → `M1_NUMERICO` (Tabla 1 del anteproyecto) y `src/automata/index.ts` → reexportar; comprobar con `npx vitest run tests/automata/numeric.test.ts tests/ejemplo-anteproyecto.test.ts tests/propositions/prop1-correccion-M1.test.ts` (17 pruebas). Antes, cerrar las decisiones de modelado de M₂–M₄ ([issue #15](https://github.com/leo860271-design/validador-formularios-afd/issues/15)).
 3. **Consultar a la docente** la Proposición 3 / U5 y conseguir la fuente oficial del dígito verificador ([issue #14](https://github.com/leo860271-design/validador-formularios-afd/issues/14)).
 4. **Redactar las demostraciones** de las Proposiciones 1–3.
 5. **Escribir las 14 pruebas `todo`** y alcanzar la cobertura real ≥ 70 %.
@@ -134,7 +139,7 @@ registra esos merge commits a nombre de `leo860271-design`, aunque los ejecutó 
 | La API de Google Books respondió HTTP 429 en todos los intentos | Referencias sin verificar en línea | Verificación manual (punto 8) |
 | No hay LaTeX en el entorno | `articulo-ieee.tex` sin compilar | Compilar en Overleaf con IEEEtran |
 | La CLI de GitHub solo admite la API REST (GraphQL rechazado) | No se pudo actualizar el tablero de GitHub Projects | Mover las tarjetas a mano |
-| Núcleo sin implementar (restricción académica) | Validación, cobertura y tiempos del AFD sin resultados | Punto 2 |
+| M₁–M₄, clasificador, producto y confirmación sin implementar (restricción académica: los escribe el equipo) | Ningún campo valida; cobertura parcial; tiempos del AFD sin medir | Punto 2 |
 | Se desconoce dónde se usó ChatGPT | Fila incompleta en el Anexo B | Punto 9 |
 
 ## 9. Instrucciones exactas para revisar y preparar la entrega
