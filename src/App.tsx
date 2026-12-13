@@ -69,7 +69,7 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>Validador de Formularios con AFD</h1>
-        <p>Matemática Discreta I · Carrera de Software · ESPOCH · Grupo 10</p>
+        <p>Matemática Discreta I · Ingeniería de Software · ESPOCH · Grupo 10</p>
       </header>
 
       {pendientes.length > 0 && (
