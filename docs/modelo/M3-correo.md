@@ -35,8 +35,8 @@ Copiar luego cada traza como caso en `tests/automata/` (comparando `estados`).
 
 ## 5. Decisiones de modelado
 
-- Dominio exacto y caracteres admitidos en la parte local (guía, tabla 2)
-- Limitaciones de la gramática simplificada que se declararán en el informe
+- **Decidido el 13/12/2026 (Leo Concha, issue #15):** usuario que empieza con letra ASCII y sigue con letras, dígitos, «.» o «_», seguido exactamente de «@espoch.edu.ec» (minúsculas).
+- Limitaciones que se declaran: admite puntos seguidos o al final del usuario; no admite «-», «ñ» ni tildes; un solo dominio.
 
 Guía y errores frecuentes: [`guia-formalizacion.md`](guia-formalizacion.md).
 

@@ -16,5 +16,8 @@ describe.skipIf(!f)(f ? titulo : `${titulo} ${etiquetaPendiente('contrasenasCoin
     expect(f!('Clave2026', 'clave2026')).toBe(false); // distingue mayúsculas
     expect(f!('Clave2026', 'Clave2026 ')).toBe(false); // espacio extra
   });
-  it.todo('confirmación vacía: definir y documentar el resultado esperado');
+  it('confirmación vacía → no coincide (decisión del 13/12/2026)', () => {
+    expect(f!('Clave2026', '')).toBe(false);
+    expect(f!('', '')).toBe(false);
+  });
 });

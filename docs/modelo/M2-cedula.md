@@ -34,8 +34,8 @@ Copiar luego cada traza como caso en `tests/automata/` (comparando `estados`).
 
 ## 5. Decisiones de modelado
 
-- ¿Código de provincia y tercer dígito dentro del AFD? (guía, tabla 2)
-- ¿Dígito verificador como validación complementaria o dentro del AFD? (Proposición 3)
+- **Decidido el 13/12/2026 (Leo Concha, issue #15):** el AFD reconoce exactamente 10 dígitos; el código de provincia y el tercer dígito **no** se validan.
+- Dígito verificador (U5): **excluido** hasta la aprobación docente (issue #14).
 
 Guía y errores frecuentes: [`guia-formalizacion.md`](guia-formalizacion.md).
 

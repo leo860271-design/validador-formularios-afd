@@ -24,6 +24,8 @@ const ESTILO: StylesheetJson = [
       height: 46,
     },
   },
+  // Nombres largos (pares del producto, p. ej. «l3|d1|m0»): el nodo se ensancha para que el nombre quepa.
+  { selector: 'node.nombre-largo', style: { shape: 'round-rectangle', width: 'label', 'padding-left': '8px', 'padding-right': '8px', 'font-size': 12 } },
   { selector: 'node.aceptacion', style: { 'border-style': 'double', 'border-width': 6 } },
   { selector: 'node.error', style: { 'border-style': 'dashed', 'border-color': '#9ca3af', color: '#6b7280' } },
   { selector: 'node.visitado', style: { 'background-color': '#e6edf5' } },
@@ -52,6 +54,9 @@ const ESTILO: StylesheetJson = [
   { selector: 'edge.hacia-error', style: { 'line-style': 'dashed' } },
   { selector: 'edge.recorrida', style: { 'line-color': '#1f3a5f', 'target-arrow-color': '#1f3a5f', width: 2.5 } },
   { selector: 'edge.actual', style: { 'line-color': '#7a1f1f', 'target-arrow-color': '#7a1f1f', width: 3.5 } },
+  // Autómatas grandes (p. ej. el producto de M₄): etiqueta solo en el recorrido y al pasar el cursor.
+  { selector: 'edge.compacto', style: { label: '' } },
+  { selector: 'edge.compacto.recorrida, edge.compacto.enfocada', style: { label: 'data(label)' } },
   { selector: 'edge.flecha-inicio', style: { 'line-color': '#1f2328', 'target-arrow-color': '#1f2328', width: 2 } },
 ];
 
@@ -67,7 +72,11 @@ function descargarPng(cy: Core | null, nombre: string) {
   enlace.click();
 }
 
+/** A partir de este número de estados el diagrama oculta las etiquetas que no están en el recorrido. */
+const ESTADOS_DIAGRAMA_COMPACTO = 20;
+
 export default function StateDiagram({ automata, recorrido, paso, vacio }: Props) {
+  const compacto = (automata?.estados.length ?? 0) > ESTADOS_DIAGRAMA_COMPACTO;
   const contenedor = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
 
@@ -95,6 +104,12 @@ export default function StateDiagram({ automata, recorrido, paso, vacio }: Props
       boxSelectionEnabled: false,
       autoungrabify: false,
     });
+    cy.nodes().filter((n) => String(n.data('label')).length > 4).addClass('nombre-largo');
+    if (compacto) {
+      cy.edges().addClass('compacto');
+      cy.on('mouseover', 'edge', (e) => e.target.addClass('enfocada'));
+      cy.on('mouseout', 'edge', (e) => e.target.removeClass('enfocada'));
+    }
     cy.fit(undefined, 16);
     cyRef.current = cy;
     const ajustar = () => cy.resize();
@@ -104,7 +119,7 @@ export default function StateDiagram({ automata, recorrido, paso, vacio }: Props
       cy.destroy();
       cyRef.current = null;
     };
-  }, [automata]);
+  }, [automata, compacto]);
 
   // Actualizar solo el resaltado cuando cambia la cadena o el paso.
   useEffect(() => {
@@ -114,8 +129,10 @@ export default function StateDiagram({ automata, recorrido, paso, vacio }: Props
       for (const el of aElementosCytoscape(automata, recorrido, paso)) {
         cy.getElementById(el.data.id!).classes(el.classes ?? '');
       }
+      if (compacto) cy.edges().addClass('compacto');
+      cy.nodes().filter((n) => String(n.data('label')).length > 4).addClass('nombre-largo');
     });
-  }, [automata, recorrido, paso]);
+  }, [automata, recorrido, paso, compacto]);
 
   return (
     <div>
@@ -136,6 +153,11 @@ export default function StateDiagram({ automata, recorrido, paso, vacio }: Props
           <li><span className="muestra muestra--actual" />Estado actual</li>
           <li><span className="muestra muestra--recorrida" />Recorrido</li>
         </ul>
+      )}
+      {compacto && (
+        <p className="diagrama-nota">
+          Autómata de {automata!.estados.length} estados: las etiquetas de las transiciones se muestran en el recorrido y al pasar el cursor.
+        </p>
       )}
     </div>
   );
