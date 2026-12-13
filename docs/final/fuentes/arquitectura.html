@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff}
+svg text{font-size:13px;fill:#1f2328}
+.t{font-weight:bold}
+.s{font-size:11px;fill:#4b5563}
+</style><body>
+<svg id="fig" width="960" height="430" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<rect x="10" y="10" width="420" height="410" rx="8" fill="#faf5f5" stroke="#7a1f1f" stroke-width="1.5"/>
+<text x="24" y="34" class="t" style="fill:#7a1f1f">Núcleo algorítmico (implementación del equipo)</text>
+<g>
+<rect x="30" y="55" width="180" height="58" rx="6" fill="#fff" stroke="#7a1f1f"/><text x="42" y="78" class="t">core/types.ts</text><text x="42" y="98" class="s">contrato M = (Q, Σ, δ, q₀, F)</text>
+<rect x="230" y="55" width="180" height="58" rx="6" fill="#fff" stroke="#7a1f1f"/><text x="242" y="78" class="t">core/alphabet.ts</text><text x="242" y="98" class="s">clasificador c: Σ → C</text>
+<rect x="30" y="140" width="180" height="58" rx="6" fill="#fff" stroke="#7a1f1f"/><text x="42" y="163" class="t">core/dfa.ts</text><text x="42" y="183" class="s">δ, δ*, acepta, ejecutar</text>
+<rect x="230" y="140" width="180" height="58" rx="6" fill="#fff" stroke="#7a1f1f"/><text x="242" y="163" class="t">core/product.ts</text><text x="242" y="183" class="s">autómata producto M₁ × M₂</text>
+<rect x="30" y="225" width="380" height="58" rx="6" fill="#fff" stroke="#7a1f1f"/><text x="42" y="248" class="t">automata/*</text><text x="42" y="268" class="s">M₁ numérico · M₂ cédula · M₃ correo · M₄ contraseña (datos de las tablas)</text>
+<rect x="30" y="310" width="380" height="58" rx="6" fill="#fff" stroke="#7a1f1f"/><text x="42" y="333" class="t">complementary/*</text><text x="42" y="353" class="s">confirmación de contraseña · dígito verificador en ℤ₁₀ (U5)</text>
+<text x="30" y="400" class="s">Estado: solo contratos; implementación pendiente del equipo</text>
+</g>
+<rect x="490" y="150" width="190" height="70" rx="6" fill="#eef2f7" stroke="#1f3a5f"/><text x="502" y="175" class="t">integracion/nucleo.ts</text><text x="502" y="195" class="s">detecta las exportaciones</text><text x="502" y="210" class="s">del núcleo según el contrato</text>
+<rect x="740" y="40" width="200" height="70" rx="6" fill="#eef2f7" stroke="#1f3a5f"/><text x="752" y="65" class="t">ui/* + App.tsx</text><text x="752" y="85" class="s">formulario, tablas, mensajes,</text><text x="752" y="100" class="s">recorrido paso a paso (React)</text>
+<rect x="740" y="150" width="200" height="70" rx="6" fill="#eef2f7" stroke="#1f3a5f"/><text x="752" y="175" class="t">visualization/</text><text x="752" y="195" class="s">toCytoscape.ts: AFD → grafo</text>
+<rect x="740" y="260" width="200" height="60" rx="6" fill="#fff" stroke="#9aa3ae" stroke-dasharray="5 3"/><text x="752" y="285" class="t">Cytoscape.js</text><text x="752" y="303" class="s">solo dibuja el diagrama</text>
+<rect x="490" y="320" width="190" height="70" rx="6" fill="#fff" stroke="#1a7f37"/><text x="502" y="345" class="t">tests/* (Vitest)</text><text x="502" y="365" class="s">contrato, casos, proposiciones,</text><text x="502" y="380" class="s">cobertura ≥ 70 % del núcleo</text>
+<g stroke="#4b5563" stroke-width="1.5" fill="none" marker-end="url(#f)">
+<path d="M410 185 L488 185"/>
+<path d="M680 175 L738 85"/>
+<path d="M840 150 L840 112"/>
+<path d="M840 220 L840 258"/>
+<path d="M585 220 L585 318"/>
+<path d="M740 200 L682 340"/>
+</g>
+</svg></body></html>

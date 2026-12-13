@@ -3,7 +3,7 @@
 **Español** · [English](#english)
 
 Validador de formularios web implementado como **Autómata Finito Determinista (AFD)**, con generador visual de diagramas de estados.
-Proyecto integrador de **Matemática Discreta I** — Carrera de Software, FIE, ESPOCH — Grupo 10 — Período septiembre 2026 – febrero 2027.
+Proyecto integrador de **Matemática Discreta I** — Carrera de Ingeniería de Software, Facultad de Informática y Electrónica (FIE), ESPOCH — Grupo 10 — Período septiembre 2026 – febrero 2027.
 
 > **Estado:** la interfaz, la visualización, los contratos del núcleo y la infraestructura de pruebas están preparados. El **núcleo algorítmico** (δ, δ*, autómata producto, los cuatro AFD y las validaciones complementarias) y las **demostraciones** están **pendientes de implementación por el equipo**. Mientras falte una parte, la aplicación muestra ese campo como pendiente y las pruebas correspondientes aparecen omitidas con la etiqueta `[PENDIENTE]`.
 

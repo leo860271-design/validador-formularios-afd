@@ -1,0 +1,104 @@
+% Plantilla del artículo IEEE — Grupo 10 (Matemática Discreta I, ESPOCH).
+% NO COMPILADA en el entorno donde se preparó (no hay LaTeX instalado). Compilar en Overleaf
+% con la clase IEEEtran y copiar figuras/arquitectura.png junto a este archivo.
+% Todo lo marcado con \PEND{...} es redacción propia del grupo. Elaborado con asistencia de IA (Anexo B).
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\newcommand{\PEND}[1]{\colorbox{yellow}{\parbox{\linewidth}{\textit{[#1]}}}}
+\newcommand{\PENDc}{\colorbox{yellow}{\quad}}
+\newtheorem{proposicion}{Proposición}
+
+\begin{document}
+
+\title{Validador de Formularios Web implementado como Autómata Finito Determinista (AFD) con Generador Visual de Diagramas de Estados}
+
+\author{\IEEEauthorblockN{Leo Jahir Concha Vásquez, Giordan Snaider Macas Poma, Matthew Eloy De la Cruz Trigero,\\
+Anthony Israel Vinueza Alcivar, Cristian Geremy Cruz Aguilar, Diego Andres Shagnay Sepa}
+\IEEEauthorblockA{Carrera de Ingeniería de Software, Facultad de Informática y Electrónica\\
+Escuela Superior Politécnica de Chimborazo (ESPOCH), Riobamba, Ecuador\\
+\PEND{correos institucionales}}}
+
+\maketitle
+
+\begin{abstract}
+\PEND{150--250 palabras, redacción propia con los resultados reales finales.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+\PEND{autómata finito determinista, validación de formularios, autómata producto, aritmética modular}
+\end{IEEEkeywords}
+
+\section{Introducción}
+\PEND{Motivación, problema, contribución y organización del artículo.}
+
+\section{Fundamentos y trabajos relacionados}
+Un AFD es una quíntupla $M=(Q,\Sigma,\delta,q_0,F)$; su función extendida cumple
+$\delta^*(q,\varepsilon)=q$ y $\delta^*(q,wa)=\delta(\delta^*(q,w),a)$, y
+$L(M)=\{w\in\Sigma^* : \delta^*(q_0,w)\in F\}$ \cite{hopcroft2007,sipser2013}.
+\PEND{Lenguajes regulares, cerradura bajo intersección y aritmética modular \cite{rosen2019,johnsonbaugh2018,grimaldi2004}. Trabajos relacionados \cite{rodger2006,dantoni2015,chakraborty2011} y diferencia con este proyecto.}
+
+\section{Modelo formal}
+\PEND{$M_1$--$M_4$: tabla y diagrama representativos.}
+\begin{proposicion}[$M_1$]
+\PEND{Enunciado aprobado por la docente.}
+\end{proposicion}
+\begin{proof}
+\PEND{Demostración por inducción sobre $|w|$ (redacción propia).}
+\end{proof}
+\begin{proposicion}[Autómata producto]
+\PEND{Enunciado; lema $\delta^*((p,q),w)=(\delta_1^*(p,w),\delta_2^*(q,w))$.}
+\end{proposicion}
+\begin{proof}
+\PEND{Demostración (redacción propia).}
+\end{proof}
+
+\begin{table}[t]
+\caption{Función de transición de $M_1$ (por completar)}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+$\delta$ & dígito & otro \\ \hline
+$\to q_0$ & \PENDc & \PENDc \\
+$* q_1$ & & \\
+$q_e$ & & \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Implementación}
+El núcleo (TypeScript) es el único que decide la aceptación; la interfaz (React) y Cytoscape.js \cite{franz2016}
+solo muestran el diagrama, el recorrido y la tabla $\delta$ (Fig.~\ref{fig:arq}).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{arquitectura.png}
+\caption{Arquitectura del sistema.}
+\label{fig:arq}
+\end{figure}
+\PEND{Correspondencia formalismo--software y complejidad $\Theta(n)$ justificada.}
+
+\section{Evaluación}
+Al 13 de diciembre de 2026, \texttt{npm test} reporta 21 pruebas aprobadas, 0 fallidas,
+53 omitidas por núcleo pendiente y 14 sin escribir; la cobertura del núcleo es 0/0 porque aún no tiene código.
+\PEND{Reemplazar por los resultados finales reales: pruebas, cobertura ($\geq 70\,\%$) y tiempos de \texttt{npm run medir}.}
+
+\section{Conclusiones}
+\PEND{Conclusiones y trabajo futuro.}
+
+\begin{thebibliography}{10}
+\bibitem{rosen2019} K. H. Rosen, \emph{Discrete Mathematics and Its Applications}, 8th ed. McGraw-Hill Education, 2019.
+\bibitem{johnsonbaugh2018} R. Johnsonbaugh, \emph{Discrete Mathematics}, 8th ed. Pearson, 2018.
+\bibitem{grimaldi2004} R. P. Grimaldi, \emph{Discrete and Combinatorial Mathematics: An Applied Introduction}, 5th ed. Pearson Addison-Wesley, 2004.
+\bibitem{hopcroft2007} J. E. Hopcroft, R. Motwani, and J. D. Ullman, \emph{Introduction to Automata Theory, Languages, and Computation}, 3rd ed. Pearson Addison-Wesley, 2007.
+\bibitem{sipser2013} M. Sipser, \emph{Introduction to the Theory of Computation}, 3rd ed. Cengage Learning, 2013.
+\bibitem{franz2016} M. Franz \emph{et al.}, ``Cytoscape.js: A graph theory library for visualisation and analysis,'' \emph{Bioinformatics}, vol. 32, no. 2, pp. 309--311, 2016, doi: 10.1093/bioinformatics/btv557.
+\bibitem{rodger2006} S. H. Rodger and T. W. Finley, \emph{JFLAP: An Interactive Formal Languages and Automata Package}. Jones and Bartlett, 2006.
+\bibitem{dantoni2015} L. D'Antoni \emph{et al.}, ``How can automatic feedback help students construct automata?,'' \emph{ACM Trans. Comput.-Hum. Interact.}, vol. 22, no. 2, Art. no. 9, 2015, doi: 10.1145/2723163.
+\bibitem{chakraborty2011} P. Chakraborty, P. C. Saxena, and C. P. Katti, ``Fifty years of automata simulation: A review,'' \emph{ACM Inroads}, vol. 2, no. 4, pp. 59--70, 2011, doi: 10.1145/2038876.2038893.
+\end{thebibliography}
+% Verificar cada referencia con la fuente consultada antes de entregar.
+
+\end{document}
