@@ -35,9 +35,8 @@ Copiar luego cada traza como caso en `tests/automata/` (comparando `estados`).
 
 ## 5. Decisiones de modelado
 
-- Longitud mínima n y requisitos (dígito, mayúscula, …)
-- AFD componentes A₁, A₂, A₃ con su propia tabla cada uno
-- Producto completo o solo estados alcanzables; codificación de los pares
+- **Decidido el 13/12/2026 (Leo Concha, issue #15):** A₁ longitud ≥ 8 (todo carácter cuenta), A₂ contiene un dígito 0–9, A₃ contiene una mayúscula A–Z; M₄ = A₁ × A₂ × A₃ con producto completo (9·2·2 = 36 estados).
+- Confirmación de contraseña: si la confirmación está vacía, no coincide.
 
 Guía y errores frecuentes: [`guia-formalizacion.md`](guia-formalizacion.md).
 
