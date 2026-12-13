@@ -1,13 +1,35 @@
 # Anexo B — Declaración de uso de herramientas de IA
 
-> Registrar **cada** uso, incluso los menores. La columna "Cómo se verificó" la completa el grupo.
+> Registrar **cada** uso, incluso los menores. La columna “Cómo se verificó” la completa el grupo
+> **después** de revisar el resultado: quién lo revisó, qué comprobó y con qué evidencia
+> (prueba ejecutada, cálculo a mano, revisión del PR). Mientras diga _pendiente_ no está verificado.
+> Los commits hechos con IA tienen como autor “Claude” y la línea `Co-Authored-By: Claude`, por lo que
+> se distinguen en el historial de los commits de los integrantes.
 
-| Herramienta | Sección o archivo donde se usó | Propósito | Cómo se verificó el resultado |
-|---|---|---|---|
-| Claude (Anthropic) | Planificación del proyecto (requisitos, arquitectura, reparto de módulos, ramas) | Orientación y organización | _pendiente_ |
-| Claude (Anthropic) | Estructura inicial del repositorio: configuración (Vite, TypeScript, Vitest, CI), plantillas de archivos, README inicial | Generar el andamiaje sin el núcleo algorítmico | _pendiente_ |
-| | | | |
+| N.º | Herramienta | Sección o archivo donde se usó | Propósito | PR | Cómo se verificó el resultado |
+|---|---|---|---|---|---|
+| 1 | Claude (Anthropic) | Planificación del proyecto (requisitos, arquitectura, reparto de módulos, ramas) | Orientación y organización | — | _pendiente_ |
+| 2 | Claude (Anthropic) | Estructura inicial del repositorio: configuración (Vite, TypeScript, Vitest, CI), plantillas de archivos, README inicial | Generar el andamiaje sin el núcleo algorítmico | #7 | Comprobado localmente por Leo Concha (`npm ci`, `npm run dev`), según el PR #7. _Completar_ |
+| 3 | Claude (Anthropic) | `src/core/types.ts`, `src/integracion/nucleo.ts`, encabezados de `src/core`, `src/automata`, `src/complementary` | Contrato de tipos y firmas del núcleo (sin implementar el motor) | #8 | _pendiente_ |
+| 4 | Claude (Anthropic) | `tests/helpers`, `tests/fixtures`, pruebas de contrato en `tests/core`, `tests/automata`, `tests/propositions`, `tests/complementary`, `tests/ejemplo-anteproyecto.test.ts`, `tests/README.md` | Infraestructura de pruebas y pruebas que se activan con el núcleo | #8 | _pendiente_ |
+| 5 | Claude (Anthropic) | `.github/workflows/ci.yml` | Bloqueo de expresiones regulares en el núcleo, artefacto de cobertura | #8 | _pendiente_ |
+| 6 | Claude (Anthropic) | `docs/guias/contratos-nucleo.md` | Guía de contratos, ejemplo pequeño y lista de revisión | #8 | _pendiente_ |
+| 7 | Claude (Anthropic) | `src/visualization/toCytoscape.ts`, `src/ui/**`, `src/App.tsx`, `tests/visualization`, `tests/ui` | Interfaz, diagramas, recorrido paso a paso, mensajes | #9 | _pendiente_ |
+| 8 | Claude (Anthropic) | `docs/modelo/guia-formalizacion.md`, plantillas `M1`–`M4`, `proposiciones.md` (estructura y estrategia), `correspondencia.md`, `pseudocodigo-complejidad.md` | Plantillas y estrategias; **las demostraciones no fueron generadas** | #10 | _pendiente_ |
+| 9 | Claude (Anthropic) | README, `docs/manual-*.md`, `docs/arquitectura.md`, `docs/final/plantilla-*.md`, `docs/seguimiento/plan-trabajo.md`, anexos | Documentación auxiliar y plantillas | (este PR) | _pendiente_ |
+| 10 | | | | | |
+
+**Lo que NO se generó con IA** (completar y mantener cierto): implementación de δ, δ*, producto y los cuatro autómatas; tablas de transición aprobadas; demostraciones de las proposiciones; redacción del informe y del artículo.
 
 ☐ Declaramos que no utilizamos herramientas de inteligencia artificial generativa en este trabajo.
 
 Declaramos que la información anterior es verídica y que todos los integrantes comprendemos y podemos explicar el contenido entregado, incluidos los desarrollos matemáticos y el código.
+
+| Integrante | Firma |
+|---|---|
+| Leo Jahir Concha Vásquez | |
+| Giordan Snaider Macas Poma | |
+| Matthew Eloy De la Cruz Trigero | |
+| Anthony Israel Vinueza Alcivar | |
+| Cristian Geremy Cruz Aguilar | |
+| Diego Andres Shagnay Sepa | |

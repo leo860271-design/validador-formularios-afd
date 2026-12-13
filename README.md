@@ -5,7 +5,15 @@
 Validador de formularios web implementado como **Autómata Finito Determinista (AFD)**, con generador visual de diagramas de estados.
 Proyecto integrador de **Matemática Discreta I** — Carrera de Software, FIE, ESPOCH — Grupo 10 — Período septiembre 2026 – febrero 2027.
 
-> **Estado:** estructura inicial. El núcleo matemático, los autómatas, las pruebas y la interfaz están **pendientes de implementación** por el equipo.
+> **Estado:** la interfaz, la visualización, los contratos del núcleo y la infraestructura de pruebas están preparados. El **núcleo algorítmico** (δ, δ*, autómata producto, los cuatro AFD y las validaciones complementarias) y las **demostraciones** están **pendientes de implementación por el equipo**. Mientras falte una parte, la aplicación muestra ese campo como pendiente y las pruebas correspondientes aparecen omitidas con la etiqueta `[PENDIENTE]`.
+
+## Funcionalidades
+
+- Validación en tiempo real de número, cédula, correo institucional y contraseña con AFD; confirmación de contraseña como validación complementaria.
+- Diagrama de estados generado automáticamente desde la tabla δ (estado inicial, de aceptación y de error diferenciados).
+- Recorrido carácter por carácter: paso a paso en el diagrama, en la tabla de la traza y en la tabla de transiciones.
+- Mensajes de aceptación y rechazo con el carácter y la posición del error.
+- Dígito verificador de la cédula en ℤ₁₀ (Unidad 5) como validación complementaria, **pendiente de aprobación docente**.
 
 ## Base matemática
 
@@ -40,7 +48,7 @@ npm test
 
 Ejecuta toda la suite de `tests/` con Vitest y mide la cobertura del núcleo (`src/core`, `src/automata`, `src/complementary`), con un umbral mínimo del **70 %**. El reporte HTML queda en `coverage/index.html`.
 
-> Mientras el núcleo no tenga código, la cobertura aparece como 100 % (0 de 0 líneas). Ese valor no tiene significado: el umbral empieza a medir de verdad cuando existan implementaciones.
+> Mientras el núcleo no tenga código, la cobertura aparece como 100 % (0 de 0 líneas). Ese valor no tiene significado: el umbral empieza a medir de verdad cuando existan implementaciones. Las pruebas omitidas (`[PENDIENTE]`) no cuentan como aprobadas; ver [`tests/README.md`](tests/README.md).
 
 ## Estructura
 
@@ -48,11 +56,26 @@ Ejecuta toda la suite de `tests/` con Vitest y mide la cobertura del núcleo (`s
 src/core/            núcleo: tipos de la quíntupla, clasificador de símbolos, δ*, autómata producto
 src/automata/        los cuatro AFD, como datos tomados de las tablas aprobadas
 src/complementary/   validaciones fuera del AFD
+src/integracion/     detecta qué exportaciones del núcleo existen (contrato)
 src/visualization/   conversión AFD → elementos de Cytoscape
 src/ui/              interfaz (React)
 tests/               pruebas automatizadas
 docs/                modelo formal, anexos, evidencias e informe final
 ```
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [Manual de instalación](docs/manual-instalacion.md) | Requisitos, instalación, comandos, problemas frecuentes |
+| [Manual de usuario](docs/manual-usuario.md) | Uso de la interfaz y convenciones del diagrama |
+| [Arquitectura](docs/arquitectura.md) | Módulos, flujo de validación, decisiones de diseño |
+| [Guía de contratos del núcleo](docs/guias/contratos-nucleo.md) | Firmas que debe exportar el núcleo, ejemplo y lista de revisión |
+| [Modelo formal](docs/modelo/) | M₁–M₄, proposiciones, correspondencia, pseudocódigo |
+| [Pruebas](tests/README.md) | Cómo leer el reporte y qué está pendiente |
+| [Plan de trabajo](docs/seguimiento/plan-trabajo.md) | Tareas y commits por integrante |
+| [Informe](docs/final/plantilla-informe.md) · [Artículo IEEE](docs/final/plantilla-articulo-ieee.md) | Plantillas |
+| [Anexos](docs/anexos/) | A: coevaluación · B: uso de IA · C: observaciones |
 
 ## Flujo de trabajo
 
@@ -65,9 +88,9 @@ docs/                modelo formal, anexos, evidencias e informe final
 
 | Integrante | Rol |
 |---|---|
-| Leo Jahir Concha Vazquez | Líder / Product Owner |
+| Leo Jahir Concha Vásquez | Líder / Product Owner |
 | Giordan Snaider Macas Poma | Matemático / Modelador Formal |
-| Matthew Eloy De la Cruz Trigrero | Desarrollador de Algoritmos |
+| Matthew Eloy De la Cruz Trigero | Desarrollador de Algoritmos |
 | Anthony Israel Vinueza Alcivar | Desarrollador Full Stack / UI |
 | Cristian Geremy Cruz Aguilar | QA Engineer / Verificador |
 | Diego Andres Shagnay Sepa | Documentador / DevOps |
@@ -89,7 +112,15 @@ El uso de herramientas de IA se declara en [`docs/anexos/B-declaracion-ia.md`](d
 A web form validator implemented as a **Deterministic Finite Automaton (DFA)**, with a visual state-diagram generator.
 Capstone project for **Discrete Mathematics I** — Software Engineering, FIE, ESPOCH — Group 10 — September 2026 – February 2027.
 
-> **Status:** initial structure. The mathematical core, the automata, the tests and the interface are **pending implementation** by the team.
+> **Status:** the interface, the visualization, the core contracts and the test infrastructure are in place. The **algorithmic core** (δ, δ*, product automaton, the four DFAs and the complementary validations) and the **proofs** are **pending implementation by the team**. While a part is missing, the app shows that field as pending and the related tests are reported as skipped with the `[PENDIENTE]` tag.
+
+## Features
+
+- Real-time validation of number, national ID, institutional email and password with DFAs; password confirmation as a complementary validation.
+- State diagram generated automatically from the transition table (initial, accepting and error states shown differently).
+- Character-by-character run: step through the diagram, the trace table and the transition table.
+- Acceptance and rejection messages with the offending character and position.
+- National ID check digit in ℤ₁₀ (Unit 5) as a complementary validation, **pending instructor approval**.
 
 ## Mathematical basis
 
@@ -124,7 +155,11 @@ npm test
 
 Runs the whole `tests/` suite with Vitest and measures coverage of the core (`src/core`, `src/automata`, `src/complementary`), with a minimum threshold of **70%**. The HTML report is written to `coverage/index.html`.
 
-> While the core has no code, coverage shows 100% (0 of 0 lines). That number is meaningless; the threshold starts measuring for real once implementations exist.
+> While the core has no code, coverage shows 100% (0 of 0 lines). That number is meaningless; the threshold starts measuring for real once implementations exist. Skipped tests (`[PENDIENTE]`) do not count as passed.
+
+## Documentation
+
+Installation and user manuals, architecture, core contracts, formal model, tests, work plan, report and IEEE article templates, and annexes are in [`docs/`](docs/) (Spanish). Start with [`docs/manual-instalacion.md`](docs/manual-instalacion.md) and [`docs/arquitectura.md`](docs/arquitectura.md).
 
 ## Workflow
 
@@ -136,9 +171,9 @@ Runs the whole `tests/` suite with Vitest and measures coverage of the core (`sr
 
 | Member | Role |
 |---|---|
-| Leo Jahir Concha Vazquez | Team Lead / Product Owner |
+| Leo Jahir Concha Vásquez | Team Lead / Product Owner |
 | Giordan Snaider Macas Poma | Mathematician / Formal Modeler |
-| Matthew Eloy De la Cruz Trigrero | Algorithm Developer |
+| Matthew Eloy De la Cruz Trigero | Algorithm Developer |
 | Anthony Israel Vinueza Alcivar | Full Stack / UI Developer |
 | Cristian Geremy Cruz Aguilar | QA Engineer / Verifier |
 | Diego Andres Shagnay Sepa | Technical Writer / DevOps |
