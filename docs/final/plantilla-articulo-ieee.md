@@ -9,7 +9,7 @@
 | Sección IEEE | Contenido | Longitud orientativa | Fuente en el repositorio |
 |---|---|---|---|
 | Title | Título en inglés o español (confirmar), ≤ 15 palabras | — | — |
-| Authors | Seis integrantes, afiliación (ESPOCH, FIE, Carrera de Software), correo institucional | — | README |
+| Authors | Seis integrantes, afiliación (ESPOCH, FIE, Carrera de Ingeniería de Software), correo institucional | — | README |
 | Abstract | Problema, método (AFD, producto, U5), resultados reales, conclusión; 150–250 palabras | 1 párrafo | — |
 | Index Terms | 4–6 palabras clave | 1 línea | — |
 | I. Introduction | Motivación, contribución, organización del artículo | ½ pág. | Informe §1 |

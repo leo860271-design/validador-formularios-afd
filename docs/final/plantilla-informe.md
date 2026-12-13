@@ -17,7 +17,7 @@
 
 | N.º | Sección | Págs. | Responsable principal | Insumos en el repositorio |
 |---|---|---|---|---|
-| — | Carátula (ESPOCH, FIE, Carrera de Software, asignatura, **Grupo 10**, integrantes, docente, período, fecha) | 1 | Leo Concha | README (integrantes) — **verificar nombres y número de grupo** |
+| — | Carátula (ESPOCH, FIE, Carrera de Ingeniería de Software, asignatura, **Grupo 10**, integrantes, docente, período, fecha) | 1 | Leo Concha | README (integrantes) — **verificar nombres y número de grupo** |
 | — | Resumen / Abstract (150–250 palabras cada uno) y palabras clave | 1 | Diego Shagnay | — |
 | — | Índices (contenido, figuras, tablas) | 1–2 | Diego Shagnay | — |
 | 1 | Introducción: problema, justificación, alcance y limitaciones | 2 | Leo Concha | Anteproyecto |
