@@ -9,7 +9,7 @@ import TransitionTable from './ui/components/TransitionTable';
 import StepControls from './ui/components/StepControls';
 import Quintuple from './ui/components/Quintuple';
 import { CAMPOS, type CampoAFD, type IdCampo } from './ui/campos';
-import { validar } from './ui/hooks/useDfaValidation';
+import { validar } from './ui/validacion';
 import { faltantes, nucleo } from './integracion/nucleo';
 import { mensajeFalla, mensajePendiente, type Mensaje } from './ui/mensajes';
 
