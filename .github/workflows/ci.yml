@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   pruebas:
@@ -18,7 +23,22 @@ jobs:
       - run: npm ci
       - name: Verificación de tipos
         run: npm run typecheck
+      - name: El núcleo no usa expresiones regulares
+        run: |
+          # Se ignoran las líneas de comentario (// o *).
+          if grep -rnE 'RegExp|\.match\(|\.matchAll\(|/[^/ ]+/[gimsuy]*\.test\(' src/core src/automata src/complementary \
+            | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(\*|//)'; then
+            echo "::error::El motor AFD no puede sustituirse por expresiones regulares."
+            exit 1
+          fi
       - name: Pruebas y cobertura (umbral 70 % del núcleo)
         run: npm test
+      - name: Publicar reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura
+          path: coverage/
+          if-no-files-found: ignore
       - name: Compilación
         run: npm run build
