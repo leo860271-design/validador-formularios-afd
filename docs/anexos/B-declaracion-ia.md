@@ -22,7 +22,9 @@
 | 12 | Claude Code | `docs/final/informe`, `docs/final/articulo`, `docs/final/presentacion`, `docs/final/fuentes`, `docs/final/figuras`, `docs/final/referencias.md`, `ESTADO-ENTREGA.md` | Estructuras editables con datos reales del repositorio; **sin redactar** resumen, análisis, demostraciones ni conclusiones | #13 | Documentos renderizados y revisados visualmente (LibreOffice). Referencias **no** verificadas en línea. Revisión humana: _pendiente_ |
 | 13 | ChatGPT (OpenAI) | _[Completar por el grupo: sección o archivo]_ | _[Completar]_ | — | _[Completar]_ |
 | 14 | Claude Code | Fusión de los PR #12 y #13 en `main` por encargo del líder; `docs/final/pdf/` (PDF de las plantillas); actualización de `ESTADO-ENTREGA.md` | Integración y exportación | #16 | CI en verde antes de cada fusión; en `main`: `npm ci`, verificación de tipos, compilación, `npm test` y `npm run medir`. Revisión humana: _pendiente_ |
-| 15 | | | | | |
+| 15 | ChatGPT (OpenAI) | `src/core/dfa.ts` (`delta`, `deltaEstrella`, `acepta`, `ejecutar`), implementado por Leo Concha | Asistencia en la implementación del motor, según lo declarado por el autor | #18 | Leo Concha: `npm run typecheck` sin errores y `tests/core/dfa.test.ts` con 10 de 10 aprobadas. Revisión de Claude Code: cumple el contrato, sin expresiones regulares, CI en verde. _Completar: qué partes sugirió ChatGPT y cuáles escribió el autor_ |
+| 16 | Claude Code | Revisión de `src/core/dfa.ts`; `tests/ui/integracion.test.ts` (integración interfaz ↔ motor); fusión del PR #18 | Revisión, prueba de integración e integración | #18 | Pruebas, tipos, compilación y CI ejecutados. Revisión humana: _pendiente_ |
+| 17 | | | | | |
 
 **Lo que NO se generó con IA** (completar y mantener cierto): implementación de δ, δ*, producto y los cuatro autómatas; tablas de transición aprobadas; demostraciones de las proposiciones; redacción del informe y del artículo.
 
