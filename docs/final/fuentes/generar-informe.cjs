@@ -195,7 +195,7 @@ const cuerpo = [
   tabla(
     ['Módulo', 'Responsabilidad', 'Estado'],
     [
-      ['src/core', 'Contrato de la quíntupla, clasificador, δ, δ*, producto', 'Contrato listo; implementación pendiente'],
+      ['src/core', 'Contrato de la quíntupla, clasificador, δ, δ*, producto', 'dfa.ts implementado por Leo Concha (10/10 pruebas); clasificador y producto pendientes'],
       ['src/automata', 'M₁–M₄ como datos', 'Pendiente'],
       ['src/complementary', 'Confirmación y dígito verificador', 'Pendiente'],
       ['src/integracion', 'Detecta las exportaciones del núcleo', 'Implementado'],

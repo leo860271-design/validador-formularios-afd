@@ -101,9 +101,9 @@ const cuerpo = [
     [
       ['Pruebas aprobadas', String(D.PRUEBAS.aprobadas)],
       ['Pruebas fallidas', String(D.PRUEBAS.fallidas)],
-      ['Pruebas omitidas (núcleo pendiente)', String(D.PRUEBAS.omitidas)],
+      ['Pruebas omitidas (faltan AFD)', String(D.PRUEBAS.omitidas)],
       ['Pruebas sin escribir (todo)', String(D.PRUEBAS.todo)],
-      ['Cobertura del núcleo', '0/0 (sin código aún)'],
+      ['Cobertura del núcleo', '100 % de 20 líneas (solo dfa.ts)'],
       ['Valores finales', '[completar]'],
     ],
     [3200, 1696],

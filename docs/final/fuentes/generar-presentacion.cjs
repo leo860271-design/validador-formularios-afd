@@ -278,7 +278,7 @@ s.addText('Pruebas automatizadas', { placeholder: 'title' });
 const cifras = [
   [String(D.PRUEBAS.aprobadas), 'aprobadas', C.accent6],
   [String(D.PRUEBAS.fallidas), 'fallidas', C.accent1],
-  [String(D.PRUEBAS.omitidas), 'omitidas (núcleo pendiente)', C.accent4],
+  [String(D.PRUEBAS.omitidas), 'omitidas (faltan los AFD)', C.accent4],
   [String(D.PRUEBAS.todo), 'por escribir', C.accent3],
 ];
 cifras.forEach(([v, et, col], i) => {
@@ -287,7 +287,7 @@ cifras.forEach(([v, et, col], i) => {
   texto(s, v, { x, y: 1.75, w, h: 1.2, fontSize: 60, bold: true, color: col, align: 'center', valign: 'middle', fontFace: THEME.headFontFace, margin: 0 });
   texto(s, et, { x: x + 0.15, y: 3.0, w: w - 0.3, h: 0.7, fontSize: 14, color: C.accent4, align: 'center', margin: 0 });
 });
-texto(s, `npm test al ${D.CORTE} · cobertura del núcleo 0/0 (sin código) · meta: ≥ 70 % de líneas`, { x: M, y: 4.1, w: W - 2 * M, h: 0.45, fontSize: 14, italic: true, color: C.accent4, margin: 0 });
+texto(s, `npm test al ${D.CORTE} · cobertura del núcleo 100 % de 20 líneas (solo el motor) · meta: ≥ 70 % de líneas`, { x: M, y: 4.1, w: W - 2 * M, h: 0.45, fontSize: 14, italic: true, color: C.accent4, margin: 0 });
 pendiente(s, M, 4.75, W - 2 * M, 1.8, 'resultados finales reales: pruebas aprobadas, cobertura de src/core, src/automata y src/complementary, y tiempos medidos', 16);
 s.addNotes(presenta(CRISTIAN, 'Las cifras de arriba son reales a la fecha de corte; reemplazarlas por la última ejecución de npm test (incluye la cobertura) antes de la defensa.'));
 

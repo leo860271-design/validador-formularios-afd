@@ -33,17 +33,18 @@ const INTEGRANTES = [
 
 /** Resultado real de `npm test` (Vitest 5.1.2) en la fecha de corte. */
 const PRUEBAS = {
-  total: 88,
-  aprobadas: 21,
+  total: 93,
+  aprobadas: 35,
   fallidas: 0,
-  omitidas: 53,
+  omitidas: 44,
   todo: 14,
   porArchivo: [
     ['tests/helpers/infraestructura.test.ts', 7, 0, 0, 'Infraestructura de pruebas'],
     ['tests/visualization/toCytoscape.test.ts', 7, 0, 0, 'Diagrama: AFD → Cytoscape'],
-    ['tests/ui/mensajes.test.ts', 7, 0, 0, 'Mensajes de aceptación/rechazo'],
+    ['tests/ui/mensajes.test.ts', 6, 1, 0, 'Mensajes de aceptación/rechazo'],
+    ['tests/ui/integracion.test.ts', 5, 0, 0, 'Integración interfaz ↔ motor'],
     ['tests/ejemplo-anteproyecto.test.ts', 0, 3, 0, 'Ejemplo del anteproyecto (M₁)'],
-    ['tests/core/dfa.test.ts', 0, 10, 0, 'δ, δ*, aceptación, recorrido'],
+    ['tests/core/dfa.test.ts', 10, 0, 0, 'δ, δ*, aceptación, recorrido'],
     ['tests/core/product.test.ts', 0, 4, 0, 'Autómata producto'],
     ['tests/automata/numeric.test.ts', 0, 13, 0, 'M₁ numérico'],
     ['tests/automata/cedula.test.ts', 0, 7, 2, 'M₂ cédula'],
@@ -56,7 +57,7 @@ const PRUEBAS = {
     ['tests/complementary/cedulaCheckDigit.test.ts', 0, 0, 3, 'Dígito verificador (U5)'],
   ],
   cobertura:
-    '0/0 líneas, sentencias, funciones y ramas en src/core, src/automata y src/complementary: el núcleo todavía no tiene código ejecutable. El 100 % que muestra la herramienta no tiene significado. Umbral configurado: 70 %.',
+    '100 % de líneas (20/20), sentencias (20/20), funciones (4/4) y ramas (6/6) en src/core, src/automata y src/complementary. Solo existe src/core/dfa.ts: el porcentaje cambiará al agregar M₁–M₄, el producto y las validaciones complementarias. Umbral configurado: 70 %.',
 };
 
 /** Versiones instaladas (package-lock.json). */
@@ -73,8 +74,8 @@ const TECNOLOGIAS = [
 
 /** Commits por autor en main (git shortlog -sne --no-merges), fecha de corte. */
 const COMMITS = [
-  ['Claude (asistente de IA, declarado en el Anexo B)', 36],
-  ['Leo Concha (dos identidades de Git distintas)', 2],
+  ['Claude (asistente de IA, declarado en el Anexo B)', 42],
+  ['Leo Concha (dos identidades de Git distintas)', 3],
   ['Giordan Macas', 0],
   ['Matthew De la Cruz', 0],
   ['Anthony Vinueza', 0],
@@ -90,7 +91,9 @@ const PULL_REQUESTS = [
   ['#11', 'Documentación: README, manuales, arquitectura, anexos', 'Fusionado'],
   ['#12', 'Revisión del software: PNG, medición de tiempos, guía del núcleo', 'Fusionado'],
   ['#13', 'Entregables: informe, artículo, presentación, referencias, estado', 'Fusionado'],
-  ['#16', 'Cierre: PDF de los entregables y estado final', '[Verificar estado]'],
+  ['#16', 'Cierre: PDF de los entregables y estado final', 'Fusionado'],
+  ['#17', 'Guía de cierre del núcleo', 'Fusionado'],
+  ['#18', 'Motor del AFD (Leo Concha) e integración con la interfaz', 'Fusionado'],
 ];
 
 /** Requisitos funcionales y su estado real. */
@@ -100,7 +103,7 @@ const REQUISITOS = [
   ['Validador de correo institucional (M₃)', 'Interfaz y pruebas parciales listas; gramática y AFD pendientes'],
   ['Validador de contraseña (M₄, producto)', 'Interfaz y pruebas parciales listas; componentes y producto pendientes'],
   ['Confirmación de contraseña', 'Interfaz y pruebas listas; función pendiente'],
-  ['Validación en tiempo real', 'Implementada en la interfaz; depende del motor'],
+  ['Validación en tiempo real', 'Interfaz y motor implementados y probados juntos; faltan los AFD M₁–M₄'],
   ['Diagramas de estados automáticos', 'Implementado (Cytoscape.js), probado con datos de prueba'],
   ['Recorrido de cada carácter', 'Implementado (paso a paso, tablas sincronizadas)'],
   ['Estados inicial, final y de error', 'Implementado en diagrama y tabla δ'],
@@ -158,7 +161,9 @@ const USO_IA = [
   ['Claude Code', 'Exportación PNG, medición de tiempos y guía de tareas del núcleo', 'Software y guía', '#12', 'Pendiente (Anthony Vinueza, Matthew De la Cruz)'],
   ['Claude Code', 'Estructura del informe, artículo, presentación, referencias y estado de la entrega', 'Plantillas con datos reales', '#13', 'Pendiente (Diego Shagnay, Leo Concha)'],
   ['Claude Code', 'Fusión de #12 y #13 por encargo del líder; PDF de las plantillas', 'Integración y exportación', '#16', 'CI y compilación verificadas tras cada fusión. Revisión humana: pendiente'],
-  ['ChatGPT (OpenAI)', '[Completar por el grupo: sección o archivo]', '[Completar]', '—', '[Completar]'],
+  ['ChatGPT (OpenAI)', 'src/core/dfa.ts, implementado por Leo Concha (declarado por el autor)', 'Asistencia en la implementación del motor', '#18', 'Leo Concha: typecheck y 10/10 pruebas del motor; revisión de Claude Code'],
+  ['Claude Code', 'Revisión de dfa.ts, prueba de integración interfaz ↔ motor, fusión de #18', 'Revisión e integración', '#18', 'Pruebas, tipos, compilación y CI ejecutados'],
+  ['ChatGPT (OpenAI)', '[Completar por el grupo: otros usos]', '[Completar]', '—', '[Completar]'],
 ];
 
 const OBSERVACIONES = [
