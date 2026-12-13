@@ -37,6 +37,6 @@ n = |w|; |Q|, |C| tamaños del autómata.
 
 ## 3. Evidencia experimental (sección de resultados del informe)
 
-`scripts/benchmark.ts` describe cómo medir tiempo vs n con `vitest bench`. Registrar equipo, versión
+`npm run medir` (`scripts/medicion.medir.ts`) mide la mediana del tiempo para n = 10 … 100 000. Registrar equipo, versión
 de Node, tamaños de n, repeticiones y la gráfica. Contrastar la pendiente con la complejidad teórica;
 **no** inventar valores: solo reportar mediciones realmente ejecutadas.
