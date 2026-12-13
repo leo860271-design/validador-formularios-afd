@@ -289,7 +289,7 @@ cifras.forEach(([v, et, col], i) => {
 });
 texto(s, `npm test al ${D.CORTE} · cobertura del núcleo 0/0 (sin código) · meta: ≥ 70 % de líneas`, { x: M, y: 4.1, w: W - 2 * M, h: 0.45, fontSize: 14, italic: true, color: C.accent4, margin: 0 });
 pendiente(s, M, 4.75, W - 2 * M, 1.8, 'resultados finales reales: pruebas aprobadas, cobertura de src/core, src/automata y src/complementary, y tiempos medidos', 16);
-s.addNotes(presenta(CRISTIAN, 'Las cifras de arriba son reales a la fecha de corte; reemplazarlas por la última ejecución de npm test y npm run test:coverage antes de la defensa.'));
+s.addNotes(presenta(CRISTIAN, 'Las cifras de arriba son reales a la fecha de corte; reemplazarlas por la última ejecución de npm test (incluye la cobertura) antes de la defensa.'));
 
 s = nueva('CONTENIDO', 'Verificación');
 s.addText('Demostración en vivo', { placeholder: 'title' });
