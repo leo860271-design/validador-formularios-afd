@@ -29,6 +29,8 @@ Funcionan y están verificados (pruebas automatizadas, compilación o ejecución
 
 ## 2. Requisitos pendientes
 
+**Guía práctica para resolverlos, por prioridad y con los comandos de verificación: [`docs/guias/guia-cierre.md`](docs/guias/guia-cierre.md).**
+
 | Requisito | Qué falta | Responsable (según el plan) | Guía |
 |---|---|---|---|
 | **Núcleo AFD**: δ, δ*, aceptación, recorrido, clasificación de símbolos | Implementarlo (sin expresiones regulares ni librerías de autómatas) | Matthew De la Cruz | `docs/guias/tareas-nucleo.md`, `docs/guias/contratos-nucleo.md` |
@@ -151,7 +153,7 @@ registra esos merge commits a nombre de `leo860271-design`, aunque los ejecutó 
    npm run build
    npm test
    ```
-5. Implementar el núcleo siguiendo `docs/guias/tareas-nucleo.md`, cada integrante en su rama (`git checkout -b feature/<tarea>`), con PR revisado por otro integrante.
+5. Implementar el núcleo siguiendo `docs/guias/guia-cierre.md` (prioridades P0–P5), cada integrante en su rama (`git checkout -b feature/<tarea>`), con PR revisado por otro integrante.
 6. Repetir el punto 4 hasta tener 0 omitidas, 0 `todo` y cobertura ≥ 70 %. Ejecutar `npm run medir` y copiar la tabla al informe.
 7. Recapturar las figuras (ver `docs/final/README.md`).
 8. Abrir `docs/final/informe/Informe-Final-Grupo10.docx` en Word, completar lo marcado en amarillo, borrar la sección «Guía de extensión», actualizar el índice (clic derecho → *Actualizar campos*) y comprobar que queden entre 20 y 30 páginas.

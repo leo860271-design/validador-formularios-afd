@@ -1,5 +1,7 @@
 # Tareas del núcleo: pseudocódigo orientativo y criterios de aceptación
 
+> **Para empezar, leer primero [`guia-cierre.md`](guia-cierre.md)**, que reúne prioridades, contratos, comandos y criterios de cierre. Este archivo conserva el pseudocódigo de detalle.
+
 > Destinatarios: Matthew De la Cruz (implementación), Giordan Macas (tablas), Cristian Cruz (pruebas).
 > Documento auxiliar elaborado con asistencia de IA (Anexo B). El **pseudocódigo es orientativo**:
 > describe el algoritmo que exige la teoría, pero no es código TypeScript. La implementación, sus
