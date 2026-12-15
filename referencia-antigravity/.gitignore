@@ -1,0 +1,12 @@
+# Dependencias y compilación
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Entorno y sistema
+.DS_Store
+*.log
+.env
+.env.*
+*.tsbuildinfo
