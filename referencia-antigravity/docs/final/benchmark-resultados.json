@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-12-15T22:01:32.199Z",
+  "nodeVersion": "v22.24.0",
+  "platform": "darwin-arm64",
+  "complexity": {
+    "accepts": {
+      "time": "O(n)",
+      "auxiliarySpace": "O(1)",
+      "description": "Solo mantiene el estado actual y recorre la cadena una vez con for...of."
+    },
+    "evaluateDfa": {
+      "time": "O(n)",
+      "auxiliarySpace": "O(n)",
+      "description": "Además de recorrer los n símbolos, almacena n+1 estados visitados y n objetos de paso en la traza."
+    }
+  },
+  "results": [
+    {
+      "automatonId": "M1",
+      "length": 10,
+      "iterations": 500,
+      "acceptsAvgMs": 0.0008,
+      "evaluateAvgMs": 0.0013,
+      "ratioEvaluateOverAccepts": 1.62
+    },
+    {
+      "automatonId": "M1",
+      "length": 100,
+      "iterations": 500,
+      "acceptsAvgMs": 0.0022,
+      "evaluateAvgMs": 0.006,
+      "ratioEvaluateOverAccepts": 2.73
+    },
+    {
+      "automatonId": "M1",
+      "length": 1000,
+      "iterations": 200,
+      "acceptsAvgMs": 0.0059,
+      "evaluateAvgMs": 0.0193,
+      "ratioEvaluateOverAccepts": 3.27
+    },
+    {
+      "automatonId": "M1",
+      "length": 10000,
+      "iterations": 50,
+      "acceptsAvgMs": 0.0666,
+      "evaluateAvgMs": 0.2246,
+      "ratioEvaluateOverAccepts": 3.37
+    },
+    {
+      "automatonId": "M1",
+      "length": 100000,
+      "iterations": 15,
+      "acceptsAvgMs": 0.6458,
+      "evaluateAvgMs": 4.5638,
+      "ratioEvaluateOverAccepts": 7.07
+    },
+    {
+      "automatonId": "M3",
+      "length": 10,
+      "iterations": 500,
+      "acceptsAvgMs": 0.001,
+      "evaluateAvgMs": 0.0044,
+      "ratioEvaluateOverAccepts": 4.4
+    },
+    {
+      "automatonId": "M3",
+      "length": 100,
+      "iterations": 500,
+      "acceptsAvgMs": 0.0024,
+      "evaluateAvgMs": 0.0048,
+      "ratioEvaluateOverAccepts": 2
+    },
+    {
+      "automatonId": "M3",
+      "length": 1000,
+      "iterations": 200,
+      "acceptsAvgMs": 0.0176,
+      "evaluateAvgMs": 0.0372,
+      "ratioEvaluateOverAccepts": 2.11
+    },
+    {
+      "automatonId": "M3",
+      "length": 10000,
+      "iterations": 50,
+      "acceptsAvgMs": 0.1843,
+      "evaluateAvgMs": 0.3056,
+      "ratioEvaluateOverAccepts": 1.66
+    },
+    {
+      "automatonId": "M3",
+      "length": 100000,
+      "iterations": 15,
+      "acceptsAvgMs": 1.756,
+      "evaluateAvgMs": 5.6468,
+      "ratioEvaluateOverAccepts": 3.22
+    },
+    {
+      "automatonId": "M4",
+      "length": 10,
+      "iterations": 500,
+      "acceptsAvgMs": 0.0005,
+      "evaluateAvgMs": 0.0012,
+      "ratioEvaluateOverAccepts": 2.4
+    },
+    {
+      "automatonId": "M4",
+      "length": 100,
+      "iterations": 500,
+      "acceptsAvgMs": 0.0015,
+      "evaluateAvgMs": 0.0085,
+      "ratioEvaluateOverAccepts": 5.67
+    },
+    {
+      "automatonId": "M4",
+      "length": 1000,
+      "iterations": 200,
+      "acceptsAvgMs": 0.0119,
+      "evaluateAvgMs": 0.0305,
+      "ratioEvaluateOverAccepts": 2.56
+    },
+    {
+      "automatonId": "M4",
+      "length": 10000,
+      "iterations": 50,
+      "acceptsAvgMs": 0.109,
+      "evaluateAvgMs": 0.2282,
+      "ratioEvaluateOverAccepts": 2.09
+    },
+    {
+      "automatonId": "M4",
+      "length": 100000,
+      "iterations": 15,
+      "acceptsAvgMs": 1.1138,
+      "evaluateAvgMs": 5.0255,
+      "ratioEvaluateOverAccepts": 4.51
+    }
+  ]
+}
