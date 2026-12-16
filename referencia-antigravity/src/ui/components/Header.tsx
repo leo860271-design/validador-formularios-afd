@@ -16,9 +16,7 @@ export const Header: React.FC = () => {
         </div>
         <div className="header-meta" aria-label="Información académica y procedencia">
           <span className="meta-pill">PAO 3 · Ingeniería de Software</span>
-          <span className="meta-pill meta-pill-muted">
-            Implementación de referencia asistida por IA
-          </span>
+          
         </div>
       </div>
     </header>

@@ -16,14 +16,14 @@ export const AiNoticeFooter: React.FC = () => {
             Aguilar, Diego Andres Shagnay Sepa.
           </p>
         </div>
-        <div className="footer-provenance">
-          <strong>Procedencia de IA y alcance académico</strong>
-          <p>
-            Esta aplicación es una implementación de referencia generada con asistencia de IA.
-            Las demostraciones formales, la autoría final del núcleo y la aprobación docente de
-            la extensión experimental de la Unidad 5 deben validarse por el equipo.
-          </p>
-        </div>
+        <div>
+        <small>
+          Versión de referencia asistida por IA.
+          <a href="https://github.com/leo860271-design/validador-formularios-afd/tree/main/referencia-antigravity">
+            {" "}Documentación del proyecto
+          </a>
+        </small>
+      </div>
       </div>
     </footer>
   );
